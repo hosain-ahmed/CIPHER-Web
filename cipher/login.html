@@ -198,7 +198,7 @@
       document.getElementById("errorBox").style.display = "none";
     }
 
-    function submitForm(event) {
+    async function submitForm(event) {
       event.preventDefault();
       const codename = document.getElementById("codenameInput");
       const password = document.getElementById("passInput");
@@ -207,7 +207,11 @@
         return;
       }
 
-      const success = window.CIPHER && CIPHER.login(codename.value.trim(), password.value);
+      let success = false;
+
+      if (window.CIPHER) {
+        success = await CIPHER.login(codename.value.trim(), password.value);
+      }
 
       if (!success) {
         document.getElementById("errorBox").style.display = "block";

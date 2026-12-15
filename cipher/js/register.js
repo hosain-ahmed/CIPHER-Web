@@ -69,7 +69,7 @@ function checkConfirmPassword() {
   return setError(confirmPassword, "");
 }
 
-function handleSubmit(event) {
+async function handleSubmit(event) {
   event.preventDefault();
   successMessage.textContent = "";
 
@@ -92,7 +92,8 @@ function handleSubmit(event) {
     role: "user",
     status: "Active",
     xp: 0,
-    coins: 100
+    coins: 100,
+    passwordHash: await CIPHER.hashPassword(password.value)
   };
 
   CIPHER.saveUser(newUser);

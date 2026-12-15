@@ -1,20 +1,23 @@
 window.CIPHER_DATA = {
   me: { name: "0xK3Y_N0D3", xp: 0, coins: 100 },
 
-  admin: { codename: "admin", password: "admin123" },
+  admin: {
+    codename: "admin",
+    passwordHash: "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9"
+  },
 
   users: [
-    { codename: "admin", fullName: "System Administrator", email: "admin@cipher.local", role: "admin", status: "Active", xp: 0, coins: 100 },
-    { codename: "0xK3Y_N0D3", fullName: "Demo Agent", email: "demo@cipher.local", role: "user", status: "Active", xp: 0, coins: 100 },
-    { codename: "zero_alex", fullName: "Alex Wright", email: "a.wright@university.edu", role: "user", status: "Active", xp: 2450, coins: 100 },
-    { codename: "u21_raskar", fullName: "Priya Raskar", email: "p.raskar@cs.edu", role: "user", status: "Active", xp: 2180, coins: 100 },
-    { codename: "byte_runner", fullName: "Maya Vance", email: "m.vance@tech.edu", role: "user", status: "Active", xp: 1940, coins: 100 },
-    { codename: "syn_ack", fullName: "Evan Cole", email: "e.cole@university.edu", role: "user", status: "Active", xp: 120, coins: 100 },
-    { codename: "shadow_byte", fullName: "Temp Mail", email: "temp_mail_88@proton.me", role: "user", status: "Locked", xp: 0, coins: 100 },
-    { codename: "staff_admin", fullName: "Staff Admin", email: "admin@cipher.platform", role: "user", status: "Active", xp: 0, coins: 100 },
-    { codename: "null_pointer", fullName: "Null Pointer", email: "null@cipher.local", role: "user", status: "Active", xp: 420, coins: 100 },
-    { codename: "vector_echo", fullName: "Vector Echo", email: "vector@cipher.local", role: "user", status: "Active", xp: 310, coins: 100 },
-    { codename: "cipher_novice", fullName: "Cipher Novice", email: "novice@cipher.local", role: "user", status: "Active", xp: 180, coins: 100 }
+    { codename: "admin", fullName: "System Administrator", email: "admin@cipher.local", role: "admin", status: "Active", xp: 0, coins: 100, passwordHash: "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9" },
+    { codename: "0xK3Y_N0D3", fullName: "Demo Agent", email: "demo@cipher.local", role: "user", status: "Active", xp: 0, coins: 100, passwordHash: "cc0e98fd3f45eaef5114a7683d4d515e4580171727f3d62818966562d203e969" },
+    { codename: "zero_alex", fullName: "Alex Wright", email: "a.wright@university.edu", role: "user", status: "Active", xp: 2450, coins: 100, passwordHash: "cc0e98fd3f45eaef5114a7683d4d515e4580171727f3d62818966562d203e969" },
+    { codename: "u21_raskar", fullName: "Priya Raskar", email: "p.raskar@cs.edu", role: "user", status: "Active", xp: 2180, coins: 100, passwordHash: "cc0e98fd3f45eaef5114a7683d4d515e4580171727f3d62818966562d203e969" },
+    { codename: "byte_runner", fullName: "Maya Vance", email: "m.vance@tech.edu", role: "user", status: "Active", xp: 1940, coins: 100, passwordHash: "cc0e98fd3f45eaef5114a7683d4d515e4580171727f3d62818966562d203e969" },
+    { codename: "syn_ack", fullName: "Evan Cole", email: "e.cole@university.edu", role: "user", status: "Active", xp: 120, coins: 100, passwordHash: "cc0e98fd3f45eaef5114a7683d4d515e4580171727f3d62818966562d203e969" },
+    { codename: "shadow_byte", fullName: "Temp Mail", email: "temp_mail_88@proton.me", role: "user", status: "Locked", xp: 0, coins: 100, passwordHash: "cc0e98fd3f45eaef5114a7683d4d515e4580171727f3d62818966562d203e969" },
+    { codename: "staff_admin", fullName: "Staff Admin", email: "admin@cipher.platform", role: "user", status: "Active", xp: 0, coins: 100, passwordHash: "cc0e98fd3f45eaef5114a7683d4d515e4580171727f3d62818966562d203e969" },
+    { codename: "null_pointer", fullName: "Null Pointer", email: "null@cipher.local", role: "user", status: "Active", xp: 420, coins: 100, passwordHash: "cc0e98fd3f45eaef5114a7683d4d515e4580171727f3d62818966562d203e969" },
+    { codename: "vector_echo", fullName: "Vector Echo", email: "vector@cipher.local", role: "user", status: "Active", xp: 310, coins: 100, passwordHash: "cc0e98fd3f45eaef5114a7683d4d515e4580171727f3d62818966562d203e969" },
+    { codename: "cipher_novice", fullName: "Cipher Novice", email: "novice@cipher.local", role: "user", status: "Active", xp: 180, coins: 100, passwordHash: "cc0e98fd3f45eaef5114a7683d4d515e4580171727f3d62818966562d203e969" }
   ],
 
   missions: [
@@ -194,6 +197,14 @@ function writeData(key, value) {
   }
 }
 
+async function hashPassword(password) {
+  const bytes = new TextEncoder().encode(password);
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(digest)).map(function (byte) {
+    return byte.toString(16).padStart(2, "0");
+  }).join("");
+}
+
 function readText(key) {
   try {
     return localStorage.getItem(key);
@@ -265,7 +276,9 @@ function getUsers() {
       role: user.role || (seed ? seed.role : "user"),
       status: user.status || (seed ? seed.status : "Active"),
       xp: typeof user.xp === "number" ? user.xp : (seed ? seed.xp : 0),
-      coins: typeof user.coins === "number" ? user.coins : (seed ? seed.coins : 100)
+      coins: typeof user.coins === "number" ? user.coins : (seed ? seed.coins : 100),
+      passwordHash: user.passwordHash ||
+        (seed ? seed.passwordHash : "cc0e98fd3f45eaef5114a7683d4d515e4580171727f3d62818966562d203e969")
     };
   });
 }
@@ -295,16 +308,21 @@ function saveUser(user) {
   writeData(CIPHER_USERS_KEY, users);
 }
 
-function login(codename, password) {
+async function login(codename, password) {
   const name = String(codename).trim();
   const user = findUser(name);
   const isBuiltInAdmin = name.toLowerCase() === CIPHER_DATA.admin.codename.toLowerCase();
+  const passwordHash = await hashPassword(password);
 
   if (user && user.status === "Locked") {
     return false;
   }
 
-  if (isBuiltInAdmin && password !== CIPHER_DATA.admin.password) {
+  if (isBuiltInAdmin && passwordHash !== CIPHER_DATA.admin.passwordHash) {
+    return false;
+  }
+
+  if (user && user.passwordHash && passwordHash !== user.passwordHash) {
     return false;
   }
 
@@ -316,7 +334,8 @@ function login(codename, password) {
       role: "user",
       status: "Active",
       xp: 0,
-      coins: 100
+      coins: 100,
+      passwordHash: passwordHash
     });
   }
 
@@ -328,10 +347,12 @@ function login(codename, password) {
       role: "admin",
       status: "Active",
       xp: 0,
-      coins: 100
+      coins: 100,
+      passwordHash: CIPHER_DATA.admin.passwordHash
     };
     adminUser.role = "admin";
     adminUser.status = "Active";
+    adminUser.passwordHash = CIPHER_DATA.admin.passwordHash;
     saveUser(adminUser);
   }
 
@@ -504,6 +525,7 @@ window.CIPHER = {
 
   findUser: findUser,
   saveUser: saveUser,
+  hashPassword: hashPassword,
   rewardUser: rewardUser,
   addCoins: addCoins,
   activityLog: getAllLogs,

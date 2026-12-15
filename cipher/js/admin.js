@@ -86,7 +86,7 @@ function filterRole() {
     searchUser();
 }
 
-function addUser() {
+async function addUser() {
     let name = prompt("Enter codename:");
     if (!name) return;
 
@@ -98,6 +98,9 @@ function addUser() {
     let email = prompt("Enter email:");
     if (!email) return;
 
+    let password = prompt("Enter password:");
+    if (!password) return;
+
     CIPHER.saveUser({
         codename: name,
         fullName: name,
@@ -105,7 +108,8 @@ function addUser() {
         role: "user",
         status: "Active",
         xp: 0,
-        coins: 100
+        coins: 100,
+        passwordHash: await CIPHER.hashPassword(password)
     });
 
     renderAgents();
