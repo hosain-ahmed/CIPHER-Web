@@ -27,7 +27,7 @@ function esc(value) {
 }
 
 function renderAgents() {
-    const users = CIPHER.users();
+    const users = CIPHER_DATA.users;
 
     if (users.length === 0) {
         document.getElementById("agentRows").innerHTML =
@@ -38,21 +38,7 @@ function renderAgents() {
     document.getElementById("agentRows").innerHTML = users.map(function (user) {
         const role = user.role === "admin" ? "Admin" : "Agent";
         const status = user.status || "Active";
-        const protectedUser =
-            user.codename.toLowerCase() === CIPHER_DATA.admin.codename.toLowerCase();
-
-        let actionButtons = "";
-
-        if (protectedUser) {
-            actionButtons = '<button class="btn" disabled>Protected</button>';
-        } else {
-            const statusLabel = status === "Active" ? "Lock" : "Activate";
-            const roleLabel = role === "Admin" ? "Remove Admin" : "Make Admin";
-
-            actionButtons =
-                '<button class="btn" onclick="manageUser(this)">' + statusLabel + "</button> " +
-                '<button class="btn" onclick="promoteUser(this)">' + roleLabel + "</button>";
-        }
+        const actionButtons = '<button class="btn" disabled>Manage (preview)</button>';
 
         return `
             <tr data-codename="${esc(user.codename)}">
@@ -86,73 +72,6 @@ function filterRole() {
     searchUser();
 }
 
-async function addUser() {
-    let name = prompt("Enter codename:");
-    if (!name) return;
-
-    if (CIPHER.findUser(name)) {
-        alert("That codename already exists.");
-        return;
-    }
-
-    let email = prompt("Enter email:");
-    if (!email) return;
-
-    let password = prompt("Enter password:");
-    if (!password) return;
-
-    CIPHER.saveUser({
-        codename: name,
-        fullName: name,
-        email: email,
-        role: "user",
-        status: "Active",
-        xp: 0,
-        coins: 100,
-        passwordHash: await CIPHER.hashPassword(password)
-    });
-
-    renderAgents();
-    searchUser();
-    alert("User added successfully!");
-}
-
-function manageUser(button) {
-    let row = button.closest("tr");
-    let user = CIPHER.findUser(row.dataset.codename);
-
-    if (!user) return;
-
-    if (user.codename.toLowerCase() === CIPHER_DATA.admin.codename.toLowerCase()) {
-        alert("The built-in admin account cannot be locked.");
-        return;
-    }
-
-    user.status = user.status === "Active" ? "Locked" : "Active";
-    CIPHER.saveUser(user);
-    renderAgents();
-    searchUser();
-    alert("Status updated!");
-}
-
-function promoteUser(button) {
-    let row = button.closest("tr");
-    let user = CIPHER.findUser(row.dataset.codename);
-
-    if (!user) return;
-
-    if (user.codename.toLowerCase() === CIPHER_DATA.admin.codename.toLowerCase()) {
-        alert("The built-in admin account cannot be changed.");
-        return;
-    }
-
-    user.role = user.role === "admin" ? "user" : "admin";
-    CIPHER.saveUser(user);
-    renderAgents();
-    searchUser();
-    alert("Role updated!");
-}
-
 function getTier(xp) {
     if (xp >= 2400) return "Master";
     if (xp >= 1800) return "Specialist";
@@ -181,9 +100,9 @@ function formatTime(value) {
 }
 
 function renderDashboard() {
-    const users = CIPHER.users();
-    const missions = CIPHER.missions();
-    const logs = CIPHER.activityLog();
+    const users = CIPHER_DATA.users;
+    const missions = CIPHER_DATA.missions;
+    const logs = CIPHER_DATA.logs;
 
     document.getElementById("totalAgents").textContent = users.length;
     document.getElementById("totalMissions").textContent = missions.length;
@@ -229,7 +148,7 @@ function renderDashboard() {
 }
 
 function renderLeaderboard() {
-    const users = CIPHER.users();
+    const users = CIPHER_DATA.users;
     const sorted = users.slice().sort(function (a, b) {
         return (b.xp || 0) - (a.xp || 0);
     });
@@ -257,24 +176,12 @@ function renderLeaderboard() {
                 <td>${esc(user.codename)}</td>
                 <td>${esc(getTier(user.xp || 0))}</td>
                 <td>${esc(user.xp || 0)}</td>
-                <td>${esc(CIPHER.solvedCount(user.codename))}</td>
+                <td>${esc(user.solved || 0)}</td>
             </tr>`;
     }).join("");
 }
 
-function initAdminHeader() {
-    if (document.body.hasAttribute("data-admin-page") &&
-        CIPHER.me().role !== "admin") {
-        window.location.href = "index.html";
-        return false;
-    }
-
-    return true;
-}
-
 (function init() {
-    if (!initAdminHeader()) return;
-
     if (document.getElementById("agents")) {
         renderAgents();
     }

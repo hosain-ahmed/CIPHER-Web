@@ -6,8 +6,6 @@ const listPage = isBounty ? "bounties.html" : "missions.html";
 
 const $ = (id) => document.getElementById(id);
 
-let me = null;
-
 function showError(message) {
   const box = $("createMsg");
   box.className = "alert alert-error";
@@ -51,7 +49,7 @@ function applyType() {
   });
 }
 
-function buildMission() {
+function validateMission() {
   const id = $("fMissionId").value.trim().toUpperCase();
   const title = $("fTitle").value.trim();
   const description = $("fDesc").value.trim();
@@ -63,45 +61,45 @@ function buildMission() {
 
   if (!id) {
     showError("Mission ID is required.");
-    return null;
+    return false;
   }
 
   if (!title) {
     showError("Title is required.");
-    return null;
+    return false;
   }
 
   if (!description) {
     showError("Description is required.");
-    return null;
+    return false;
   }
 
   if (!answer) {
     showError("Expected answer is required.");
-    return null;
+    return false;
   }
 
   if (!xpValue) {
     showError("XP is required.");
-    return null;
+    return false;
   }
 
   if (!coinsValue) {
     showError("Coins are required.");
-    return null;
+    return false;
   }
 
   if (!Number.isFinite(xp) || xp < 0) {
     showError("XP must be a non-negative number.");
-    return null;
+    return false;
   }
 
   if (!Number.isFinite(coins) || coins < 0) {
     showError("Coins must be a non-negative number.");
-    return null;
+    return false;
   }
 
-  const duplicate = CIPHER.missions().some(function (mission) {
+  const duplicate = CIPHER_DATA.missions.some(function (mission) {
     const sameId = String(mission.id).toLowerCase() === id.toLowerCase();
     const isCurrentMission = isEdit && String(mission.id).toLowerCase() === String(editId).toLowerCase();
     return sameId && !isCurrentMission;
@@ -109,52 +107,33 @@ function buildMission() {
 
   if (duplicate) {
     showError("That mission ID already exists.");
-    return null;
+    return false;
   }
 
-  return {
-    id: id,
-    title: title,
-    subtitle: $("fSubtitle").value.trim(),
-    category: $("fCategory").value,
-    difficulty: $("fDifficulty").value,
-    xp: xp,
-    coins: coins,
-    description: description,
-    payload: $("fPayload").value.trim(),
-    hint: $("fHint").value.trim(),
-    answer: answer
-  };
+  return true;
 }
 
-function buildBounty() {
+function validateBounty() {
   const title = $("fTitle").value.trim();
   const description = $("fDesc").value.trim();
   const reward = Number($("fReward").value);
 
   if (!title) {
     showError("Title is required.");
-    return null;
+    return false;
   }
 
   if (!description) {
     showError("Description is required.");
-    return null;
+    return false;
   }
 
   if (!Number.isFinite(reward) || reward < 1) {
     showError("Reward must be at least 1 coin.");
-    return null;
+    return false;
   }
 
-  return {
-    id: Date.now(),
-    title: title,
-    postedBy: me.name,
-    reward: reward,
-    status: "open",
-    description: description
-  };
+  return true;
 }
 
 function fillMission(mission) {
@@ -168,56 +147,33 @@ function fillMission(mission) {
   $("fDesc").value = mission.description || "";
   $("fPayload").value = mission.payload || "";
   $("fHint").value = mission.hint || "";
-  $("fAnswer").value = mission.answer || "";
-}
-
-function saveItem(item) {
-  if (isBounty) {
-    CIPHER.saveBounty(item);
-    CIPHER.addLog("Bounty Posted", item.title, 0, 0);
-  } else {
-    CIPHER.saveMission(item);
-  }
-
-  window.location.href = listPage;
 }
 
 function handleSubmit(event) {
   event.preventDefault();
 
-  const item = isBounty ? buildBounty() : buildMission();
-  if (!item) {
-    return;
+  const valid = isBounty ? validateBounty() : validateMission();
+  if (valid) {
+    const box = $("createMsg");
+    box.className = "alert alert-info";
+    box.textContent = "Preview only. Changes are not saved.";
+    box.hidden = false;
   }
-
-  $("btnSubmit").disabled = true;
-  $("btnSubmit").textContent = "Saving...";
-  saveItem(item);
 }
 
 function init() {
   applyType();
 
-  me = CIPHER.me();
-  $("navAgent").textContent = me.name;
-
-  if (!CIPHER.isLoggedIn()) {
-    showError("Log in to create a mission or post a bounty.");
-    $("createForm").querySelectorAll("input, select, textarea, button").forEach(function (field) {
-      field.disabled = true;
-    });
-    return;
-  }
-
   if (isEdit) {
-    const mission = CIPHER.findMission(editId);
+    const mission = CIPHER_DATA.missions.find(item => item.id === editId);
     if (!mission) {
       showError("Mission not found.");
+      $("btnSubmit").disabled = true;
       return;
     }
     fillMission(mission);
   }
-
+  $("btnSubmit").textContent += " (preview)";
   $("createForm").addEventListener("submit", handleSubmit);
 }
 

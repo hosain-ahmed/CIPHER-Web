@@ -86,12 +86,7 @@ function wireEvents() {
 }
 
 function init() {
-    if (!CIPHER.isLoggedIn()) {
-        window.location.href = "login.html";
-        return;
-    }
-
-    state.entries = CIPHER.history();
+    state.entries = CIPHER_DATA.logs;
     renderRows();
     wireEvents();
 }

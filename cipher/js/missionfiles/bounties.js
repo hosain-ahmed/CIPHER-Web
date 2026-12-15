@@ -28,7 +28,7 @@ function getFiltered() {
 
   return state.bounties.filter(function (bounty) {
     const matchesTab =
-      state.tab === "browse" || bounty.postedBy === state.me.name;
+      state.tab === "browse" || bounty.postedBy === state.me.codename;
     const matchesSearch =
       !search ||
       bounty.title.toLowerCase().includes(search) ||
@@ -42,14 +42,8 @@ function getFiltered() {
 function renderHeader() {
   const coinText = state.me.coins + " Coins";
 
-  $("navAgent").textContent = state.me.name;
   $("navCoins").textContent = coinText;
   $("balance").textContent = coinText;
-
-  const postButton = document.querySelector('a.btn-primary[href^="create.html"]');
-  if (postButton) {
-    postButton.hidden = !CIPHER.isLoggedIn();
-  }
 }
 
 function renderRows() {
@@ -162,8 +156,8 @@ function wireEvents() {
 }
 
 function init() {
-  state.me = CIPHER.me();
-  state.bounties = CIPHER.bounties();
+  state.me = previewAgent;
+  state.bounties = CIPHER_DATA.bounties;
 
   renderHeader();
   renderRows();

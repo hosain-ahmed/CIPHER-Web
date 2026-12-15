@@ -170,25 +170,25 @@
             <nav class="site-nav">
                 <a href="missions.html">Missions</a>
                 <a href="blackmarket.html">Black Market</a>
-                <a data-admin href="dashboard.html">Dashboard</a>
+                <a href="dashboard.html">Dashboard</a>
                 <a href="leaderboard.html">Leaderboard</a>
-                <a data-admin href="agents.html">Agents</a>
+                <a href="agents.html">Agents</a>
                 <a href="logs.html">Log</a>
                 <a class="active" href="profile.html">Profile</a>
             </nav>
         </div>
         <div class="mono muted">
             AGENT <span id="navAgent">-</span>
-            <a href="login.html?logout=1" class="nav-logout">Log out</a>
+            <a href="login.html" class="nav-logout">Log in</a>
         </div>
     </div>
 </header>
 
 <div class="profile-container">
-    
+
     <!-- Left Column -->
     <div>
-      
+
       <!-- Agent Telemetry Box -->
       <div class="box">
         <div class="box-header">
@@ -205,7 +205,7 @@
           </div>
 
           <div class="stats-grid">
-            <div><small>GLOBAL RANK</small><div class="stat-val" id="statRank" style="color:#1d4ed8;">#4</div></div>
+            <div><small>GLOBAL RANK</small><div class="stat-val" id="statRank" style="color:#1d4ed8;">—</div></div>
             <div><small>TOTAL XP</small><div class="stat-val" id="statXp">0</div></div>
             <div><small>COIN RESERVE</small><div class="stat-val" id="statCoins">100</div></div>
             <div><small>SOLVED</small><div class="stat-val" id="statSolved">0 / 8</div></div>
@@ -223,13 +223,13 @@
         <div class="box-body">
           <form id="profileForm">
             <label for="profileName">Operator Full Name</label>
-            <input id="profileName" type="text" value="Alex Vance" required>
+            <input id="profileName" type="text" required>
 
             <label for="profileEmail">Institutional / Contact Email</label>
-            <input id="profileEmail" type="email" value="alex.vance@student.edu" required>
+            <input id="profileEmail" type="email" required>
             <small style="color: #64748b; display: block; margin-top: 4px;">🔒 Private - not visible on public profile.</small>
 
-            <button type="submit" class="btn">Save Changes</button>
+            <button type="submit" class="btn">Save Changes (preview)</button>
             <p id="profileSaveMsg" class="form-msg"></p>
           </form>
         </div>
@@ -257,7 +257,7 @@
               </div>
             </div>
 
-            <button type="submit" class="btn" style="background:#e2e8f0; color:#334155;">Update Password</button>
+            <button type="submit" class="btn" style="background:#e2e8f0; color:#334155;">Update Password (preview)</button>
             <p id="passwordMsg" class="form-msg"></p>
           </form>
         </div>
@@ -267,7 +267,7 @@
 
     <!-- Right Column -->
     <div>
-      
+
       <!-- Monogram Glyph Selection -->
       <div class="box">
         <div class="box-header">
@@ -309,11 +309,6 @@
   <script src="js/data.js"></script>
   <script>
     (function () {
-      if (window.CIPHER && !CIPHER.isLoggedIn()) {
-        window.location.href = "login.html";
-        return;
-      }
-
       const profileForm = document.getElementById("profileForm");
       const profileName = document.getElementById("profileName");
       const profileEmail = document.getElementById("profileEmail");
@@ -336,17 +331,6 @@
         });
       }
 
-      function loadProfile() {
-        try {
-          const saved = JSON.parse(localStorage.getItem("cipherProfile") || "null");
-          if (!saved) return;
-          profileName.value = saved.fullName || profileName.value;
-          profileEmail.value = saved.email || profileEmail.value;
-        } catch (e) {
-          console.warn("Could not load profile", e);
-        }
-      }
-
       profileForm.addEventListener("submit", function (event) {
         event.preventDefault();
         const fullName = profileName.value.trim();
@@ -355,13 +339,7 @@
           showMessage(profileSaveMsg, "Fill in both profile fields.", false);
           return;
         }
-        try {
-          localStorage.setItem("cipherProfile", JSON.stringify({ fullName, email }));
-          CIPHER.addLog("Profile Updated", "Profile details saved", 0, 0);
-          showMessage(profileSaveMsg, "Profile saved locally.", true);
-        } catch (e) {
-          showMessage(profileSaveMsg, "Could not save the profile.", false);
-        }
+        showMessage(profileSaveMsg, "Preview only. Changes are not saved.", true);
       });
 
       passwordForm.addEventListener("submit", function (event) {
@@ -380,21 +358,19 @@
           showMessage(passwordMsg, "New passwords do not match.", false);
           return;
         }
-        CIPHER.addLog("Password Updated", "Password changed", 0, 0);
-        showMessage(passwordMsg, "Password updated locally for this demo.", true);
-        passwordForm.reset();
+        showMessage(passwordMsg, "Preview only. Passwords are not changed.", true);
       });
 
-      if (window.CIPHER && window.CIPHER_DATA) {
-        const me = CIPHER.me();
-        const missions = CIPHER.missions();
-        const solvedMissions = missions.filter(function (mission) {
-          return CIPHER.isSolved(mission.id);
-        });
-        const mine = CIPHER.bounties().filter(function (bounty) {
-          return bounty.postedBy === me.name;
+      {
+        const me = previewAgent;
+        profileName.value = me.fullName;
+        profileEmail.value = me.email;
+        const missions = CIPHER_DATA.missions;
+        const solvedMissions = missions.filter(mission => mission.solved);
+        const mine = CIPHER_DATA.bounties.filter(function (bounty) {
+          return bounty.postedBy === me.codename;
         }).length;
-        document.getElementById("profileCardName").textContent = me.name;
+        document.getElementById("profileCardName").textContent = me.codename;
         document.getElementById("statXp").textContent = me.xp;
         document.getElementById("statCoins").textContent = me.coins;
         document.getElementById("statSolved").textContent = solvedMissions.length + " / " + missions.length;
@@ -415,8 +391,6 @@
             }).join("")
           : '<p style="color:#64748b;">No solved missions yet. Solve a mission and it will appear here.</p>';
       }
-
-      loadProfile();
     })();
   </script>
 

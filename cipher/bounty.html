@@ -17,16 +17,16 @@
         <nav class="site-nav">
           <a href="missions.html">Missions</a>
           <a class="active" href="blackmarket.html">Black Market</a>
-          <a data-admin href="dashboard.html">Dashboard</a>
+          <a href="dashboard.html">Dashboard</a>
           <a href="leaderboard.html">Leaderboard</a>
-          <a data-admin href="agents.html">Agents</a>
+          <a href="agents.html">Agents</a>
           <a href="logs.html">Log</a>
           <a href="profile.html">Profile</a>
         </nav>
       </div>
       <div class="mono muted">
         AGENT <span id="navAgent">-</span>
-        <a href="login.html?logout=1" class="nav-logout">Log out</a>
+        <a href="login.html" class="nav-logout">Log in</a>
       </div>
     </div>
   </header>
@@ -45,7 +45,7 @@
       <p class="mission-desc" id="mDesc"></p>
 
       <div class="section">
-        <button class="btn btn-primary" id="btnClaim" type="button">Claim bounty</button>
+        <button class="btn btn-primary" id="btnClaim" type="button" disabled>Claim bounty (preview)</button>
         <div id="claimResult" class="alert section" hidden></div>
       </div>
     </article>

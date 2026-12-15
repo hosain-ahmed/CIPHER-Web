@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reset Password</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <style>
         * {
             box-sizing: border-box;
@@ -222,7 +222,7 @@
 <body>
 
     <div class="card">
-        
+
         <div class="top-row">
             <span class="badge">• CREDENTIAL RECOVERY</span>
             <span class="mono">SYS.AUTH_v2.4</span>
@@ -238,35 +238,33 @@
             <div>
                 <span class="info-title">PREVIEW MODE ACTIVE</span>
                 <p class="info-text">
-                    In this frontend build, simulated reset tokens are generated for testing only.
+                    Preview only. No email or reset token will be sent.
                 </p>
             </div>
         </div>
 
-        <form onsubmit="sendResetLink(event)">
+        <form onsubmit="return false">
             <div class="form-group">
                 <div class="label-row">
                     <label for="email" class="label-text">Registered Email Address</label>
                     <span class="mono">ACADEMIC ID</span>
                 </div>
-                
-                <input 
-                    type="text" 
-                    id="email" 
-                    class="input-field" 
+
+                <input
+                    type="text"
+                    id="email"
+                    class="input-field"
                     placeholder="e.g., agent@student.cs.edu"
                     required
                 >
-                
+
                 <p class="sub-caption">
                     <i class="fa-solid fa-rotate"></i>
                     Must match the email used during platform enrollment.
                 </p>
             </div>
 
-            <div id="messageBox" class="message-box"></div>
-
-            <button type="submit" id="btn" class="submit-btn">
+            <button type="submit" id="btn" class="submit-btn" disabled>
                 Generate Reset Link <i class="fa-solid fa-arrow-right"></i>
             </button>
         </form>
@@ -283,29 +281,10 @@
 
         <div class="status-row">
             <span class="mono">NODE: CIPHER-AUTH-01</span>
-            <span class="mono" id="status">STATUS: READY</span>
+            <span class="mono" id="status">STATUS: PREVIEW</span>
         </div>
 
     </div>
 
-    <script>
-        function sendResetLink(event) {
-            event.preventDefault();
-
-            let emailInput = document.getElementById('email').value;
-            let messageBox = document.getElementById('messageBox');
-            let statusText = document.getElementById('status');
-
-            statusText.innerText = "STATUS: GENERATING...";
-
-            setTimeout(function() {
-                let randomToken = Math.random().toString(36).substring(2, 8).toUpperCase();
-                messageBox.style.display = "block";
-                messageBox.innerHTML = "<strong>Success:</strong> Token TOKEN-" + randomToken + " sent to " + emailInput;
-                statusText.innerText = "STATUS: SENT";
-            }, 800);
-        }
-
-    </script>
 </body>
 </html>

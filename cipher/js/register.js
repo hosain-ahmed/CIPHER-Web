@@ -7,8 +7,6 @@ const confirmPassword = document.getElementById("confirmPassword");
 const codenameStatus = document.getElementById("codenameStatus");
 const successMessage = document.getElementById("successMessage");
 
-const takenCodenames = ["admin", "root", "agent007"];
-
 function setError(input, message) {
   const errorBox = document.getElementById(input.id + "Error");
   errorBox.textContent = message;
@@ -26,13 +24,7 @@ function checkCodename() {
     return setError(codename, "Use 3-16 letters, numbers or underscores.");
   }
 
-  if (takenCodenames.includes(value.toLowerCase()) || CIPHER.findUser(value)) {
-    codenameStatus.textContent = "TAKEN";
-    codenameStatus.classList.add("bad");
-    return setError(codename, "This codename is already taken.");
-  }
-
-  codenameStatus.textContent = "AVAILABLE";
+  codenameStatus.textContent = "VALID FORMAT";
   codenameStatus.classList.add("ok");
   return setError(codename, "");
 }
@@ -69,7 +61,7 @@ function checkConfirmPassword() {
   return setError(confirmPassword, "");
 }
 
-async function handleSubmit(event) {
+function handleSubmit(event) {
   event.preventDefault();
   successMessage.textContent = "";
 
@@ -85,30 +77,7 @@ async function handleSubmit(event) {
     return;
   }
 
-  const newUser = {
-    codename: codename.value.trim(),
-    fullName: fullName.value.trim(),
-    email: email.value.trim(),
-    role: "user",
-    status: "Active",
-    xp: 0,
-    coins: 100,
-    passwordHash: await CIPHER.hashPassword(password.value)
-  };
-
-  CIPHER.saveUser(newUser);
-
-  successMessage.textContent = "Account created. Redirecting to sign in...";
-  form.reset();
-
-  document.querySelectorAll("input").forEach(function (input) {
-    input.classList.remove("valid", "invalid");
-  });
-  codenameStatus.textContent = "";
-
-  setTimeout(function () {
-    window.location.href = "login.html";
-  }, 900);
+  successMessage.textContent = "Preview only. No account was created.";
 }
 
 codename.addEventListener("input", checkCodename);

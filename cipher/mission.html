@@ -16,16 +16,16 @@
         <nav class="site-nav">
           <a class="active" href="missions.html">Missions</a>
           <a href="blackmarket.html">Black Market</a>
-          <a data-admin href="dashboard.html">Dashboard</a>
+          <a href="dashboard.html">Dashboard</a>
           <a href="leaderboard.html">Leaderboard</a>
-          <a data-admin href="agents.html">Agents</a>
+          <a href="agents.html">Agents</a>
           <a href="logs.html">Log</a>
           <a href="profile.html">Profile</a>
         </nav>
       </div>
       <div class="mono muted">
         AGENT <span id="navAgent">-</span>
-        <a href="login.html?logout=1" class="nav-logout">Log out</a>
+        <a href="login.html" class="nav-logout">Log in</a>
       </div>
     </div>
   </header>
@@ -55,17 +55,17 @@
           <label for="answer">Your answer:</label>
           <div class="answer-row">
             <input class="form-control" id="answer" name="answer" placeholder="Enter decrypted message" required>
-            <button class="btn btn-primary" type="submit">Submit answer</button>
+            <button class="btn btn-primary" type="submit">Submit answer (preview)</button>
           </div>
         </div>
         <div id="result" hidden></div>
       </form>
 
-      <section class="panel section" data-admin hidden>
+      <section class="panel section">
         <div class="mono muted small-text">ADMIN</div>
         <p class="muted">Manage this mission.</p>
         <button class="btn" id="btnEdit" type="button">Edit mission</button>
-        <button class="btn" id="btnDelete" type="button">Delete mission</button>
+        <button class="btn" id="btnDelete" type="button" disabled>Delete mission (preview)</button>
       </section>
     </article>
   </main>

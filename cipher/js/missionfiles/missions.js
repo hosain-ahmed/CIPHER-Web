@@ -22,7 +22,7 @@ function esc(value) {
 }
 
 function isSolved(mission) {
-  return CIPHER.isLoggedIn() && CIPHER.isSolved(mission.id);
+  return Boolean(mission.solved);
 }
 
 function getFiltered() {
@@ -48,9 +48,8 @@ function getFiltered() {
 function renderStats() {
   const solvedCount = state.missions.filter(isSolved).length;
 
-  $("navAgent").textContent = state.me.name;
   $("agentStats").innerHTML =
-    `<span>AGENT : <b>${esc(state.me.name)}</b></span>` +
+    `<span>AGENT : <b>${esc(state.me.codename)}</b></span>` +
     `<span>XP: ${esc(state.me.xp)}</span>` +
     `<span>COINS: ${esc(state.me.coins)}</span>` +
     `<span>SOLVED: <b>${solvedCount} / ${state.missions.length}</b></span>`;
@@ -149,14 +148,6 @@ function fillCategoryDropdown() {
   $("fCategory").innerHTML = options;
 }
 
-function applyRole() {
-  const isAdmin = state.me.role === "admin";
-
-  document.querySelectorAll("[data-admin]").forEach(function (element) {
-    element.hidden = !isAdmin;
-  });
-}
-
 function wireEvents() {
   const filterIds = ["fSearch", "fCategory", "fDifficulty", "fStatus"];
 
@@ -192,10 +183,8 @@ function wireEvents() {
 }
 
 function init() {
-  state.me = CIPHER.me();
-  state.missions = CIPHER.missions();
-
-  applyRole();
+  state.me = previewAgent;
+  state.missions = CIPHER_DATA.missions;
   fillCategoryDropdown();
   renderStats();
   renderRows();
