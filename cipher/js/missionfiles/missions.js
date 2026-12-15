@@ -1,25 +1,6 @@
 const PAGE_SIZE = 8;
 
-const state = {
-  me: null,
-  missions: [],
-  page: 1
-};
-
-const $ = (id) => document.getElementById(id);
-
-function esc(value) {
-  return String(value).replace(/[&<>"']/g, function (character) {
-    const entities = {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    };
-    return entities[character];
-  });
-}
+let currentPage = 1;
 
 function isSolved(mission) {
   return Boolean(mission.solved);
@@ -31,7 +12,7 @@ function getFiltered() {
   const difficulty = $("fDifficulty").value;
   const status = $("fStatus").value;
 
-  return state.missions.filter(function (mission) {
+  return CIPHER_DATA.missions.filter(function (mission) {
     const matchesSearch =
       !search ||
       mission.title.toLowerCase().includes(search) ||
@@ -46,24 +27,24 @@ function getFiltered() {
 }
 
 function renderStats() {
-  const solvedCount = state.missions.filter(isSolved).length;
+  const solvedCount = CIPHER_DATA.missions.filter(isSolved).length;
 
   $("agentStats").innerHTML =
-    `<span>AGENT : <b>${esc(state.me.codename)}</b></span>` +
-    `<span>XP: ${esc(state.me.xp)}</span>` +
-    `<span>COINS: ${esc(state.me.coins)}</span>` +
-    `<span>SOLVED: <b>${solvedCount} / ${state.missions.length}</b></span>`;
+    `<span>AGENT : <b>${escapeHtml(previewAgent.codename)}</b></span>` +
+    `<span>XP: ${escapeHtml(previewAgent.xp)}</span>` +
+    `<span>COINS: ${escapeHtml(previewAgent.coins)}</span>` +
+    `<span>SOLVED: <b>${solvedCount} / ${CIPHER_DATA.missions.length}</b></span>`;
 }
 
 function renderRows() {
   const list = getFiltered();
   const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
 
-  if (state.page > pages) {
-    state.page = pages;
+  if (currentPage > pages) {
+    currentPage = pages;
   }
 
-  const start = (state.page - 1) * PAGE_SIZE;
+  const start = (currentPage - 1) * PAGE_SIZE;
   const visibleMissions = list.slice(start, start + PAGE_SIZE);
 
   if (visibleMissions.length === 0) {
@@ -78,15 +59,15 @@ function renderRows() {
 
       return `
         <tr>
-          <td class="mono"><a href="mission.html?id=${encodeURIComponent(mission.id)}">${esc(mission.id)}</a></td>
+          <td class="mono"><a href="mission.html?id=${encodeURIComponent(mission.id)}">${escapeHtml(mission.id)}</a></td>
           <td>
-            <a class="title-link" href="mission.html?id=${encodeURIComponent(mission.id)}">${esc(mission.title)}</a>
-            <span class="secondary-text mono">${esc(mission.subtitle)}</span>
+            <a class="title-link" href="mission.html?id=${encodeURIComponent(mission.id)}">${escapeHtml(mission.title)}</a>
+            <span class="secondary-text mono">${escapeHtml(mission.subtitle)}</span>
           </td>
-          <td>${esc(mission.category)}</td>
-          <td><span class="badge badge-${esc(mission.difficulty.toLowerCase())}">${esc(mission.difficulty.toUpperCase())}</span></td>
-          <td class="num">${esc(mission.xp)}</td>
-          <td class="num text-negative">${esc(mission.coins)}</td>
+          <td>${escapeHtml(mission.category)}</td>
+          <td><span class="badge badge-${escapeHtml(mission.difficulty.toLowerCase())}">${escapeHtml(mission.difficulty.toUpperCase())}</span></td>
+          <td class="num">${escapeHtml(mission.xp)}</td>
+          <td class="num text-negative">${escapeHtml(mission.coins)}</td>
           <td>${statusHtml}</td>
         </tr>`;
     }).join("");
@@ -99,53 +80,14 @@ function renderRows() {
       `Showing ${start + 1}-${start + visibleMissions.length} of ${list.length} missions`;
   }
 
-  renderPagination(pages);
-}
-
-function renderPagination(pages) {
-  let html = "";
-
-  if (state.page === 1) {
-    html += '<button data-page="' + (state.page - 1) + '" disabled>&lt; Prev</button>';
-  } else {
-    html += '<button data-page="' + (state.page - 1) + '">&lt; Prev</button>';
-  }
-
-  for (let page = 1; page <= pages; page++) {
-    if (page === state.page) {
-      html += '<button data-page="' + page + '" class="active">' + page + "</button>";
-    } else {
-      html += '<button data-page="' + page + '">' + page + "</button>";
-    }
-  }
-
-  if (state.page === pages) {
-    html += '<button data-page="' + (state.page + 1) + '" disabled>Next &gt;</button>';
-  } else {
-    html += '<button data-page="' + (state.page + 1) + '">Next &gt;</button>';
-  }
-
-  $("pagination").innerHTML = html;
+  renderPagination(currentPage, pages);
 }
 
 function fillCategoryDropdown() {
-  const categories = state.missions.map(function (mission) {
-    return mission.category;
-  });
-
-  const uniqueCategories = [];
-  categories.forEach(function (category) {
-    if (!uniqueCategories.includes(category)) {
-      uniqueCategories.push(category);
-    }
-  });
-  uniqueCategories.sort();
-
-  let options = '<option value="">All Categories</option>';
-  uniqueCategories.forEach(function (category) {
-    options += `<option>${esc(category)}</option>`;
-  });
-  $("fCategory").innerHTML = options;
+  const categories = new Set(CIPHER_DATA.missions.map(mission => mission.category));
+  for (const category of [...categories].sort()) {
+    $("fCategory").add(new Option(category, category));
+  }
 }
 
 function wireEvents() {
@@ -153,19 +95,13 @@ function wireEvents() {
 
   filterIds.forEach(function (id) {
     $(id).addEventListener("input", function () {
-      state.page = 1;
+      currentPage = 1;
       renderRows();
     });
   });
 
-  $("pagination").addEventListener("click", function (event) {
-    const button = event.target.closest("button[data-page]");
-
-    if (!button || button.disabled) {
-      return;
-    }
-
-    state.page = Number(button.dataset.page);
+  onPageChange(function (page) {
+    currentPage = page;
     renderRows();
   });
 
@@ -173,19 +109,12 @@ function wireEvents() {
     filterIds.forEach(function (id) {
       $(id).value = "";
     });
-    state.page = 1;
+    currentPage = 1;
     renderRows();
   });
-
 }
 
-function init() {
-  state.me = previewAgent;
-  state.missions = CIPHER_DATA.missions;
-  fillCategoryDropdown();
-  renderStats();
-  renderRows();
-  wireEvents();
-}
-
-init();
+fillCategoryDropdown();
+renderStats();
+renderRows();
+wireEvents();

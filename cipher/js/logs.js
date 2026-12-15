@@ -1,32 +1,3 @@
-const state = {
-    entries: []
-};
-
-const $ = (id) => document.getElementById(id);
-
-function esc(value) {
-    return String(value).replace(/[&<>"']/g, function (character) {
-        const entities = {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;"
-        };
-        return entities[character];
-    });
-}
-
-function formatTime(value) {
-    const date = new Date(value);
-
-    if (isNaN(date.getTime())) {
-        return value;
-    }
-
-    return date.toLocaleString();
-}
-
 function formatAmount(value) {
     const number = Number(value) || 0;
 
@@ -41,7 +12,7 @@ function getFiltered() {
     const search = $("search").value.trim().toLowerCase();
     const event = $("event").value;
 
-    return state.entries.filter(function (entry) {
+    return CIPHER_DATA.logs.filter(function (entry) {
         const matchesSearch =
             !search ||
             entry.event.toLowerCase().includes(search) ||
@@ -64,12 +35,12 @@ function renderRows() {
     $("logRows").innerHTML = entries.map(function (entry) {
         return `
             <tr>
-                <td>${esc(formatTime(entry.time))}</td>
-                <td>${esc(entry.agent)}</td>
-                <td>${esc(entry.event)}</td>
-                <td>${esc(entry.details)}</td>
-                <td>${esc(formatAmount(entry.xp))}</td>
-                <td>${esc(formatAmount(entry.coins))}</td>
+                <td>${escapeHtml(formatTime(entry.time))}</td>
+                <td>${escapeHtml(entry.agent)}</td>
+                <td>${escapeHtml(entry.event)}</td>
+                <td>${escapeHtml(entry.details)}</td>
+                <td>${escapeHtml(formatAmount(entry.xp))}</td>
+                <td>${escapeHtml(formatAmount(entry.coins))}</td>
             </tr>`;
     }).join("");
 }
@@ -85,10 +56,5 @@ function wireEvents() {
     });
 }
 
-function init() {
-    state.entries = CIPHER_DATA.logs;
-    renderRows();
-    wireEvents();
-}
-
-init();
+wireEvents();
+renderRows();

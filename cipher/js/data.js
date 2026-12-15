@@ -168,5 +168,3 @@ const CIPHER_DATA = {
 };
 
 const previewAgent = CIPHER_DATA.users.find(user => user.codename === "0xK3Y_N0D3");
-const navAgent = document.getElementById("navAgent");
-if (navAgent) navAgent.textContent = previewAgent.codename;

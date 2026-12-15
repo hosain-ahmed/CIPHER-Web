@@ -139,11 +139,11 @@
       <p>Preview only. Sign-in is unavailable.</p>
 
       <div class="alert" id="errorBox" style="display: none;">
-        <button class="close-btn" type="button" aria-label="Dismiss" onclick="hideAlert()">×</button>
+        <button class="close-btn" type="button" aria-label="Dismiss">×</button>
         Sign-in is unavailable in this preview.
       </div>
 
-      <form onsubmit="submitForm(event)" autocomplete="off">
+      <form autocomplete="off">
 
         <div class="form-group">
           <label><span>CODENAME</span><small>ASCII_ID</small></label>
@@ -154,7 +154,7 @@
           <label for="passInput">PASSWORD</label>
           <div class="input-box">
             <input type="password" id="passInput" placeholder="Enter password" autocomplete="off" required>
-            <button class="eye-icon" type="button" aria-label="Show password" onclick="togglePass()">👁</button>
+            <button class="eye-icon" type="button" aria-label="Show password">👁</button>
           </div>
         </div>
 
@@ -178,25 +178,7 @@
 
   </div>
 
-  <script>
-    function togglePass() {
-      var passInput = document.getElementById("passInput");
-      if (passInput.type === "password") {
-        passInput.type = "text";
-      } else {
-        passInput.type = "password";
-      }
-    }
-
-    function hideAlert() {
-      document.getElementById("errorBox").style.display = "none";
-    }
-
-    function submitForm(event) {
-      event.preventDefault();
-      document.getElementById("errorBox").style.display = "block";
-    }
-  </script>
+  <script src="js/login.js"></script>
 
 </body>
 </html>

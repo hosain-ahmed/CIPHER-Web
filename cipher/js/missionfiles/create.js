@@ -4,15 +4,6 @@ const editId = isBounty ? null : params.get("id");
 const isEdit = editId !== null;
 const listPage = isBounty ? "bounties.html" : "missions.html";
 
-const $ = (id) => document.getElementById(id);
-
-function showError(message) {
-  const box = $("createMsg");
-  box.className = "alert alert-error";
-  box.textContent = message;
-  box.hidden = false;
-}
-
 function applyType() {
   if (isBounty) {
     document.title = "Post Bounty | CIPHER";
@@ -60,42 +51,42 @@ function validateMission() {
   const answer = $("fAnswer").value.trim();
 
   if (!id) {
-    showError("Mission ID is required.");
+    showAlert("createMsg", "Mission ID is required.", "error");
     return false;
   }
 
   if (!title) {
-    showError("Title is required.");
+    showAlert("createMsg", "Title is required.", "error");
     return false;
   }
 
   if (!description) {
-    showError("Description is required.");
+    showAlert("createMsg", "Description is required.", "error");
     return false;
   }
 
   if (!answer) {
-    showError("Expected answer is required.");
+    showAlert("createMsg", "Expected answer is required.", "error");
     return false;
   }
 
   if (!xpValue) {
-    showError("XP is required.");
+    showAlert("createMsg", "XP is required.", "error");
     return false;
   }
 
   if (!coinsValue) {
-    showError("Coins are required.");
+    showAlert("createMsg", "Coins are required.", "error");
     return false;
   }
 
   if (!Number.isFinite(xp) || xp < 0) {
-    showError("XP must be a non-negative number.");
+    showAlert("createMsg", "XP must be a non-negative number.", "error");
     return false;
   }
 
   if (!Number.isFinite(coins) || coins < 0) {
-    showError("Coins must be a non-negative number.");
+    showAlert("createMsg", "Coins must be a non-negative number.", "error");
     return false;
   }
 
@@ -106,7 +97,7 @@ function validateMission() {
   });
 
   if (duplicate) {
-    showError("That mission ID already exists.");
+    showAlert("createMsg", "That mission ID already exists.", "error");
     return false;
   }
 
@@ -119,17 +110,17 @@ function validateBounty() {
   const reward = Number($("fReward").value);
 
   if (!title) {
-    showError("Title is required.");
+    showAlert("createMsg", "Title is required.", "error");
     return false;
   }
 
   if (!description) {
-    showError("Description is required.");
+    showAlert("createMsg", "Description is required.", "error");
     return false;
   }
 
   if (!Number.isFinite(reward) || reward < 1) {
-    showError("Reward must be at least 1 coin.");
+    showAlert("createMsg", "Reward must be at least 1 coin.", "error");
     return false;
   }
 
@@ -154,10 +145,7 @@ function handleSubmit(event) {
 
   const valid = isBounty ? validateBounty() : validateMission();
   if (valid) {
-    const box = $("createMsg");
-    box.className = "alert alert-info";
-    box.textContent = "Preview only. Changes are not saved.";
-    box.hidden = false;
+    showAlert("createMsg", "Preview only. Changes are not saved.");
   }
 }
 
@@ -167,12 +155,13 @@ function init() {
   if (isEdit) {
     const mission = CIPHER_DATA.missions.find(item => item.id === editId);
     if (!mission) {
-      showError("Mission not found.");
+      showAlert("createMsg", "Mission not found.", "error");
       $("btnSubmit").disabled = true;
       return;
     }
     fillMission(mission);
   }
+
   $("btnSubmit").textContent += " (preview)";
   $("createForm").addEventListener("submit", handleSubmit);
 }

@@ -1,34 +1,15 @@
 const PAGE_SIZE = 5;
 
-const state = {
-  me: null,
-  bounties: [],
-  tab: "browse",
-  page: 1
-};
-
-const $ = (id) => document.getElementById(id);
-
-function esc(value) {
-  return String(value).replace(/[&<>"']/g, function (character) {
-    const entities = {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    };
-    return entities[character];
-  });
-}
+let currentPage = 1;
+let activeTab = "browse";
 
 function getFiltered() {
   const search = $("fSearch").value.trim().toLowerCase();
   const status = $("fStatus").value;
 
-  return state.bounties.filter(function (bounty) {
+  return CIPHER_DATA.bounties.filter(function (bounty) {
     const matchesTab =
-      state.tab === "browse" || bounty.postedBy === state.me.codename;
+      activeTab === "browse" || bounty.postedBy === previewAgent.codename;
     const matchesSearch =
       !search ||
       bounty.title.toLowerCase().includes(search) ||
@@ -39,26 +20,19 @@ function getFiltered() {
   });
 }
 
-function renderHeader() {
-  const coinText = state.me.coins + " Coins";
-
-  $("navCoins").textContent = coinText;
-  $("balance").textContent = coinText;
-}
-
 function renderRows() {
   const list = getFiltered();
   const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
 
-  if (state.page > pages) {
-    state.page = pages;
+  if (currentPage > pages) {
+    currentPage = pages;
   }
 
-  const start = (state.page - 1) * PAGE_SIZE;
+  const start = (currentPage - 1) * PAGE_SIZE;
   const visibleBounties = list.slice(start, start + PAGE_SIZE);
 
   if (visibleBounties.length === 0) {
-    const emptyMessage = state.tab === "mine"
+    const emptyMessage = activeTab === "mine"
       ? "You haven't posted any bounties yet."
       : "No bounties match these filters.";
     $("bountyRows").innerHTML =
@@ -72,9 +46,9 @@ function renderRows() {
 
       return `
         <tr class="${rowClass}">
-          <td class="item-name">${esc(bounty.title)}</td>
-          <td class="mono muted">${esc(bounty.postedBy)}</td>
-          <td class="mono reward">${esc(bounty.reward)} Coins</td>
+          <td class="item-name">${escapeHtml(bounty.title)}</td>
+          <td class="mono muted">${escapeHtml(bounty.postedBy)}</td>
+          <td class="mono reward">${escapeHtml(bounty.reward)} Coins</td>
           <td><span class="bstatus ${statusClass}">${statusText}</span></td>
           <td class="num"><a class="view-link" href="bounty.html?id=${encodeURIComponent(bounty.id)}">View bounty</a></td>
         </tr>`;
@@ -88,33 +62,7 @@ function renderRows() {
       `Showing <strong>${start + 1}-${start + visibleBounties.length}</strong> of <strong>${list.length}</strong> bounties`;
   }
 
-  renderPagination(pages);
-}
-
-function renderPagination(pages) {
-  let html = "";
-
-  if (state.page === 1) {
-    html += '<button data-page="' + (state.page - 1) + '" disabled>Prev</button>';
-  } else {
-    html += '<button data-page="' + (state.page - 1) + '">Prev</button>';
-  }
-
-  for (let page = 1; page <= pages; page++) {
-    if (page === state.page) {
-      html += '<button data-page="' + page + '" class="active">' + page + "</button>";
-    } else {
-      html += '<button data-page="' + page + '">' + page + "</button>";
-    }
-  }
-
-  if (state.page === pages) {
-    html += '<button data-page="' + (state.page + 1) + '" disabled>Next</button>';
-  } else {
-    html += '<button data-page="' + (state.page + 1) + '">Next</button>';
-  }
-
-  $("pagination").innerHTML = html;
+  renderPagination(currentPage, pages);
 }
 
 function wireEvents() {
@@ -125,8 +73,8 @@ function wireEvents() {
       return;
     }
 
-    state.tab = button.dataset.tab;
-    state.page = 1;
+    activeTab = button.dataset.tab;
+    currentPage = 1;
 
     document.querySelectorAll("#tabs button").forEach(function (tabButton) {
       tabButton.classList.toggle("active", tabButton === button);
@@ -138,30 +86,16 @@ function wireEvents() {
   const filterIds = ["fSearch", "fStatus"];
   filterIds.forEach(function (id) {
     $(id).addEventListener("input", function () {
-      state.page = 1;
+      currentPage = 1;
       renderRows();
     });
   });
 
-  $("pagination").addEventListener("click", function (event) {
-    const button = event.target.closest("button[data-page]");
-
-    if (!button || button.disabled) {
-      return;
-    }
-
-    state.page = Number(button.dataset.page);
+  onPageChange(function (page) {
+    currentPage = page;
     renderRows();
   });
 }
 
-function init() {
-  state.me = previewAgent;
-  state.bounties = CIPHER_DATA.bounties;
-
-  renderHeader();
-  renderRows();
-  wireEvents();
-}
-
-init();
+renderRows();
+wireEvents();
