@@ -177,9 +177,6 @@ function wireEvents() {
     renderRows();
   });
 
-  $("btnCreate").addEventListener("click", function () {
-    window.location.href = "create.html?type=mission";
-  });
 }
 
 function init() {

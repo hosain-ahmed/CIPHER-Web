@@ -139,7 +139,7 @@
       <p>Preview only. Sign-in is unavailable.</p>
 
       <div class="alert" id="errorBox" style="display: none;">
-        <span class="close-btn" onclick="hideAlert()">×</span>
+        <button class="close-btn" type="button" aria-label="Dismiss" onclick="hideAlert()">×</button>
         Sign-in is unavailable in this preview.
       </div>
 
@@ -154,7 +154,7 @@
           <label for="passInput">PASSWORD</label>
           <div class="input-box">
             <input type="password" id="passInput" placeholder="Enter password" autocomplete="off" required>
-            <span class="eye-icon" onclick="togglePass()">👁</span>
+            <button class="eye-icon" type="button" aria-label="Show password" onclick="togglePass()">👁</button>
           </div>
         </div>
 

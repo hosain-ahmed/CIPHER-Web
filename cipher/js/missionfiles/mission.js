@@ -74,7 +74,7 @@ function wireMission(mission) {
     showNotice("result", "Preview only. Answers are not checked.");
   });
 
-  $("btnEdit").onclick = () => location.href = "create.html?type=mission&id=" + encodeURIComponent(mission.id);
+  $("btnEdit").href = "create.html?type=mission&id=" + encodeURIComponent(mission.id);
 }
 
 function initMission(id) {
@@ -101,7 +101,7 @@ function initBounty(id) {
 }
 
 function init() {
-  const id = new URLSearchParams(window.location.search).get("id");
+  const id = new URLSearchParams(window.location.search).get("id") ?? (TYPE === "bounty" ? "1" : "C-101");
 
   if (!id) {
     showError("No " + TYPE + " selected. Go back and pick one.");

@@ -37,7 +37,7 @@ function checkFullName() {
 }
 
 function checkEmail() {
-  if (!/^\S+@\S+\.\S+$/.test(email.value.trim())) {
+  if (!email.validity.valid || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
     return setError(email, "Enter a valid email address.");
   }
   return setError(email, "");
@@ -83,7 +83,10 @@ function handleSubmit(event) {
 codename.addEventListener("input", checkCodename);
 fullName.addEventListener("input", checkFullName);
 email.addEventListener("input", checkEmail);
-password.addEventListener("input", checkPassword);
+password.addEventListener("input", function () {
+  checkPassword();
+  if (confirmPassword.value) checkConfirmPassword();
+});
 confirmPassword.addEventListener("input", checkConfirmPassword);
 
 form.addEventListener("submit", handleSubmit);
