@@ -3,7 +3,7 @@ const PAGE_SIZE = 8;
 let currentPage = 1;
 
 function isSolved(mission) {
-  return Boolean(mission.solved);
+  return previewSolves.includes(mission);
 }
 
 function getFiltered() {

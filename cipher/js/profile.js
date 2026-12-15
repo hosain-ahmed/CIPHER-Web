@@ -33,8 +33,8 @@ passwordForm.addEventListener("submit", function (event) {
     showMessage(passwordMsg, "Enter your current password.", false);
     return;
   }
-  if (next.length < 10) {
-    showMessage(passwordMsg, "New password must be at least 10 characters.", false);
+  if (next.length < 8 || !/\d/.test(next)) {
+    showMessage(passwordMsg, "Needs 8+ characters and at least 1 digit.", false);
     return;
   }
   if (next !== confirmNewPassword.value) {
@@ -48,11 +48,12 @@ function renderProfile() {
   profileName.value = previewAgent.fullName;
   profileEmail.value = previewAgent.email;
   const missions = CIPHER_DATA.missions;
-  const solvedMissions = missions.filter(mission => mission.solved);
+  const solvedMissions = previewSolves;
   const mine = CIPHER_DATA.bounties.filter(function (bounty) {
     return bounty.postedBy === previewAgent.codename;
   }).length;
   $("profileCardName").textContent = previewAgent.codename;
+  $("statRank").textContent = "#" + (rankedUsers.indexOf(previewAgent) + 1);
   $("statXp").textContent = previewAgent.xp;
   $("statCoins").textContent = previewAgent.coins;
   $("statSolved").textContent = solvedMissions.length + " / " + missions.length;

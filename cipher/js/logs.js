@@ -27,8 +27,8 @@ function renderRows() {
     const entries = getFiltered();
 
     if (entries.length === 0) {
-        $("logRows").innerHTML =
-            '<tr><td colspan="6" class="muted">No activity yet.</td></tr>';
+        const message = CIPHER_DATA.logs.length ? "No activity matches these filters." : "No activity yet.";
+        $("logRows").innerHTML = `<tr><td colspan="6" class="muted">${message}</td></tr>`;
         return;
     }
 

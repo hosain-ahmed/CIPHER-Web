@@ -2,7 +2,7 @@
 const CIPHER_DATA = {
   users: [
     { codename: "admin", fullName: "System Administrator", email: "admin@cipher.local", role: "admin", status: "Active", xp: 0, coins: 100 },
-    { codename: "0xK3Y_N0D3", fullName: "Demo Agent", email: "demo@cipher.local", role: "user", status: "Active", xp: 0, coins: 100 },
+    { codename: "0xK3Y_N0D3", fullName: "Demo Agent", email: "demo@cipher.local", role: "user", status: "Active", xp: 50, coins: 115 },
     { codename: "zero_alex", fullName: "Alex Wright", email: "a.wright@university.edu", role: "user", status: "Active", xp: 2450, coins: 100 },
     { codename: "u21_raskar", fullName: "Priya Raskar", email: "p.raskar@cs.edu", role: "user", status: "Active", xp: 2180, coins: 100 },
     { codename: "byte_runner", fullName: "Maya Vance", email: "m.vance@tech.edu", role: "user", status: "Active", xp: 1940, coins: 100 },
@@ -15,6 +15,7 @@ const CIPHER_DATA = {
   ],
 
   logs: [
+    { time: "2026-05-01T10:20:00Z", agent: "0xK3Y_N0D3", event: "Mission Solved", missionId: "C-101", details: "Caesar's First Shift", xp: 50, coins: 15 },
     { time: "2026-05-01T10:15:00Z", agent: "0xK3Y_N0D3", event: "Mission Failed", details: "Caesar's First Shift", xp: 0, coins: 0 }
   ],
 
@@ -124,7 +125,7 @@ const CIPHER_DATA = {
     {
       id: 4,
       title: "Truncated hash collision solver",
-      postedBy: "node_sentry",
+      postedBy: "vector_echo",
       reward: 100,
       status: "open",
       description: "Build a collision for the truncated hash variant used in the warm-up service."
@@ -168,3 +169,8 @@ const CIPHER_DATA = {
 };
 
 const previewAgent = CIPHER_DATA.users.find(user => user.codename === "0xK3Y_N0D3");
+const rankedUsers = CIPHER_DATA.users.slice().sort((a, b) => b.xp - a.xp);
+const previewSolves = CIPHER_DATA.logs
+  .filter(entry => entry.agent === previewAgent.codename && entry.event === "Mission Solved")
+  .map(entry => CIPHER_DATA.missions.find(mission => mission.id === entry.missionId))
+  .filter(Boolean);

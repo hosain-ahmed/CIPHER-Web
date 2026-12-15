@@ -1,15 +1,16 @@
 function filterAgents() {
     const search = $("search").value.trim().toLowerCase();
     const role = $("role")?.value || "All";
-    document.querySelectorAll("tr[data-codename]").forEach(function (row) {
+    const rows = document.querySelectorAll("tr[data-codename]");
+    let matches = 0;
+    rows.forEach(function (row) {
         const matchesName = row.dataset.codename.toLowerCase().includes(search);
         const matchesRole = role === "All" || row.cells[2].textContent === role;
-        row.style.display = matchesName && matchesRole ? "" : "none";
+        const visible = matchesName && matchesRole;
+        row.style.display = visible ? "" : "none";
+        if (visible) matches++;
     });
-}
-
-function rankedUsers() {
-    return CIPHER_DATA.users.slice().sort((a, b) => b.xp - a.xp);
+    $("noMatches").hidden = matches > 0 || rows.length === 0;
 }
 
 function renderAgents() {
@@ -83,7 +84,7 @@ function renderDashboard() {
         }).join("");
     }
 
-    const topUsers = rankedUsers().slice(0, 3);
+    const topUsers = rankedUsers.slice(0, 3);
 
     if (topUsers.length === 0) {
         $("topAgents").innerHTML =
@@ -101,7 +102,7 @@ function renderDashboard() {
 }
 
 function renderLeaderboard() {
-    const sorted = rankedUsers();
+    const sorted = rankedUsers;
     $("leaderboardAgentCount").textContent = sorted.length;
     const minimumXp = sorted.length ? sorted[sorted.length - 1].xp : 0;
     $("leaderboardMinXp").textContent = minimumXp + " XP";
@@ -119,7 +120,7 @@ function renderLeaderboard() {
                 <td>${escapeHtml(user.codename)}</td>
                 <td>${escapeHtml(getTier(user.xp || 0))}</td>
                 <td>${escapeHtml(user.xp || 0)}</td>
-                <td>${escapeHtml(user.solved || 0)}</td>
+                <td>${user === previewAgent ? previewSolves.length : escapeHtml(user.solved ?? "—")}</td>
             </tr>`;
     }).join("");
 }
