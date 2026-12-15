@@ -12,13 +12,13 @@
     <div class="container row">
     <div class="header-left">
         <a class="brand" href="index.html">CIPHER</a>
-        <nav class="site-nav">
-            <a class="active" href="missions.html">Missions</a>
+        <nav class="site-nav" aria-label="Main">
+            <a class="active" href="missions.html" aria-current="page">Missions</a>
             <a href="blackmarket.html">Black Market</a>
             <a href="dashboard.html">Dashboard</a>
             <a href="leaderboard.html">Leaderboard</a>
             <a href="agents.html">Agents</a>
-            <a href="logs.html">Log</a>
+            <a href="logs.html">Logs</a>
             <a href="profile.html">Profile</a>
         </nav>
     </div>
@@ -40,35 +40,32 @@
       <div class="agent-stats mono small" id="agentStats"></div>
     </section>
 
-
     <section class="panel section">
       <div class="filters">
-        <input class="form-control search-field" id="fSearch" type="search" placeholder="Search by title or ID...">
-        <select class="form-control" id="fCategory"><option value="">All Categories</option></select>
-        <select class="form-control" id="fDifficulty">
+        <input class="form-control search-field" id="fSearch" aria-label="Search missions" type="search" placeholder="Search by title or ID...">
+        <select class="form-control" id="fCategory" aria-label="Filter by category"><option value="">All Categories</option></select>
+        <select class="form-control" id="fDifficulty" aria-label="Filter by difficulty">
           <option value="">All Difficulties</option>
           <option>Easy</option><option>Medium</option><option>Hard</option>
         </select>
-        <select class="form-control" id="fStatus">
+        <select class="form-control" id="fStatus" aria-label="Filter by status">
           <option value="">All Status</option>
           <option value="solved">Solved</option>
           <option value="unsolved">Unsolved</option>
         </select>
-
 
         <button class="btn" id="btnReset">Reset</button>
         <a class="btn btn-primary" id="btnCreate" href="create.html?type=mission">+ Create Mission</a>
       </div>
     </section>
 
-
     <section class="section">
       <div class="table-wrap">
         <table class="data-table">
           <thead>
             <tr>
-              <th>ID</th><th>Challenge title</th><th>Category</th><th>Difficulty</th>
-              <th class="num">XP</th><th class="num">Coins</th><th>Status</th>
+              <th scope="col">ID</th><th scope="col">Challenge title</th><th scope="col">Category</th><th scope="col">Difficulty</th>
+              <th scope="col" class="num">XP</th><th scope="col" class="num">Coins</th><th scope="col">Status</th>
             </tr>
           </thead>
           <tbody id="missionRows"></tbody>
@@ -80,14 +77,13 @@
       </div>
     </section>
 
-
     <section class="section columns" id="infoCards"></section>
   </main>
 
   <footer class="site-footer">
   <div class="container row">
     <div><strong>CIPHER</strong> Academic Challenge Platform</div>
-    <nav class="footer-links"><a href="index.html">Home</a><a href="missions.html">Missions</a><a href="leaderboard.html">Leaderboard</a></nav>
+    <nav class="footer-links" aria-label="Footer"><a href="index.html">Home</a><a href="missions.html">Missions</a><a href="leaderboard.html">Leaderboard</a></nav>
   </div>
 </footer>
 

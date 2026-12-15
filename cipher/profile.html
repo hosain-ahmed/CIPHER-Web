@@ -6,160 +6,7 @@
   <title>CIPHER - Agent Profile</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/extra.css">
-  <style>
-    /* 1. Global Reset & Fonts */
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: monospace, Arial, sans-serif;
-    }
-
-    body {
-      background-color: #f4f6fa;
-      color: #1e293b;
-      font-size: 13px;
-    }
-
-    /* 2. Main Container Grid */
-    .profile-container {
-      max-width: 1100px;
-      margin: 20px auto;
-      padding: 0 20px;
-      display: grid;
-      grid-template-columns: 1.6fr 1fr;
-      gap: 20px;
-    }
-
-    /* 4. Common Box Layout */
-    .box {
-      background: white;
-      border: 1px solid #e2e8f0;
-      margin-bottom: 20px;
-    }
-
-    .box-header {
-      background: #f1f5f9;
-      padding: 8px 15px;
-      font-size: 11px;
-      color: #64748b;
-      display: flex;
-      justify-content: space-between;
-      font-weight: bold;
-    }
-
-    .box-body {
-      padding: 15px;
-    }
-
-    /* 5. Profile Hero & Stats */
-    .agent-card {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      margin-bottom: 15px;
-    }
-
-    .avatar-box {
-      background: #e0e7ff;
-      color: #3730a3;
-      padding: 20px;
-      font-weight: bold;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
-      background: #f8fafc;
-      padding: 10px;
-      border: 1px solid #e2e8f0;
-      text-align: center;
-    }
-
-    .stat-val {
-      font-weight: bold;
-      font-size: 14px;
-      margin-top: 4px;
-    }
-
-    /* 6. Forms & Inputs */
-    label {
-      display: block;
-      margin-top: 10px;
-      margin-bottom: 4px;
-      color: #475569;
-    }
-
-    input {
-      width: 100%;
-      padding: 8px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      outline: none;
-    }
-
-    .btn {
-      background: #1d4ed8;
-      color: white;
-      border: none;
-      padding: 8px 16px;
-      margin-top: 15px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    .form-msg {
-      display: none;
-      margin-top: 10px;
-      font-size: 13px;
-    }
-
-    .flex-inputs {
-      display: flex;
-      gap: 15px;
-    }
-
-    .flex-inputs div {
-      flex: 1;
-    }
-
-    /* 7. Right Column Elements */
-    .glyphs {
-      display: flex;
-      gap: 10px;
-    }
-
-    .glyph-item {
-      flex: 1;
-      background: #eff6ff;
-      text-align: center;
-      padding: 10px;
-      border: 1px solid #bfdbfe;
-      cursor: pointer;
-    }
-
-    .mission-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 8px 0;
-      border-bottom: 1px solid #f1f5f9;
-    }
-
-    .badge-green {
-      background: #dcfce7;
-      color: #15803d;
-      padding: 2px 6px;
-      font-size: 11px;
-    }
-
-    .site-header .site-nav a,
-    .site-header .brand {
-      font-family: Arial, Helvetica, sans-serif;
-    }
-
-    /* 8. Footer */
-  </style>
+  <link rel="stylesheet" href="css/profile.css">
 </head>
 <body>
 
@@ -167,14 +14,14 @@
     <div class="container row">
         <div class="header-left">
             <a class="brand" href="index.html">CIPHER</a>
-            <nav class="site-nav">
+            <nav class="site-nav" aria-label="Main">
                 <a href="missions.html">Missions</a>
                 <a href="blackmarket.html">Black Market</a>
                 <a href="dashboard.html">Dashboard</a>
                 <a href="leaderboard.html">Leaderboard</a>
                 <a href="agents.html">Agents</a>
-                <a href="logs.html">Log</a>
-                <a class="active" href="profile.html">Profile</a>
+                <a href="logs.html">Logs</a>
+                <a class="active" href="profile.html" aria-current="page">Profile</a>
             </nav>
         </div>
         <div class="mono muted">
@@ -184,7 +31,7 @@
     </div>
 </header>
 
-<div class="profile-container">
+<main class="profile-container">
 
     <!-- Left Column -->
     <div>
@@ -193,19 +40,19 @@
       <div class="box">
         <div class="box-header">
           <span>AGENT TELEMETRY RECORD</span>
-          <span style="color: #16a34a;">STATUS: ACTIVE</span>
+          <span class="account-status">STATUS: ACTIVE</span>
         </div>
         <div class="box-body">
           <div class="agent-card">
             <div class="avatar-box">[ 0x ]</div>
             <div>
-              <h2 id="profileCardName" style="margin-bottom: 5px;">0xK3Y_N0D3</h2>
-              <p style="color: #64748b;">Enlisted: May 2025 · Affiliation: Independent · Tier 1 Contender</p>
+              <h1 id="profileCardName">0xK3Y_N0D3</h1>
+              <p class="muted">Enlisted: May 2025 · Affiliation: Independent · Tier 1 Contender</p>
             </div>
           </div>
 
           <div class="stats-grid">
-            <div><small>GLOBAL RANK</small><div class="stat-val" id="statRank" style="color:#1d4ed8;">—</div></div>
+            <div><small>GLOBAL RANK</small><div class="stat-val" id="statRank">—</div></div>
             <div><small>TOTAL XP</small><div class="stat-val" id="statXp">0</div></div>
             <div><small>COIN RESERVE</small><div class="stat-val" id="statCoins">100</div></div>
             <div><small>SOLVED</small><div class="stat-val" id="statSolved">0 / 8</div></div>
@@ -227,9 +74,9 @@
 
             <label for="profileEmail">Institutional / Contact Email</label>
             <input id="profileEmail" type="email" required>
-            <small style="color: #64748b; display: block; margin-top: 4px;">🔒 Private - not visible on public profile.</small>
+            <small class="muted">🔒 Private - not visible on public profile.</small>
 
-            <button type="submit" class="btn">Save Changes (preview)</button>
+            <button type="submit" class="btn btn-primary">Save Changes (preview)</button>
             <p id="profileSaveMsg" class="form-msg"></p>
           </form>
         </div>
@@ -257,7 +104,7 @@
               </div>
             </div>
 
-            <button type="submit" class="btn" style="background:#e2e8f0; color:#334155;">Update Password (preview)</button>
+            <button type="submit" class="btn">Update Password (preview)</button>
             <p id="passwordMsg" class="form-msg"></p>
           </form>
         </div>
@@ -271,11 +118,11 @@
       <!-- Monogram Glyph Selection -->
       <div class="box">
         <div class="box-header">
-          <span>SELECT MONOGRAM GLYPH</span>
+          <span>MONOGRAM GLYPH PREVIEW</span>
           <span>GEOMETRIC</span>
         </div>
         <div class="box-body">
-          <p style="color:#64748b; margin-bottom:10px;">Standard competitive monogram formats for scoreboard display.</p>
+          <p class="muted">Standard competitive monogram formats for scoreboard display.</p>
           <div class="glyphs">
             <div class="glyph-item">[ 0x ]</div>
             <div class="glyph-item">// K //</div>
@@ -296,13 +143,11 @@
 
     </div>
 
-  </div>
-
-  <!-- Footer -->
+</main>
   <footer class="site-footer">
   <div class="container row">
     <div><strong>CIPHER</strong> Academic Challenge Platform</div>
-    <nav class="footer-links"><a href="index.html">Home</a><a href="missions.html">Missions</a><a href="leaderboard.html">Leaderboard</a></nav>
+    <nav class="footer-links" aria-label="Footer"><a href="index.html">Home</a><a href="missions.html">Missions</a><a href="leaderboard.html">Leaderboard</a></nav>
   </div>
 </footer>
 

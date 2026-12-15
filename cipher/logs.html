@@ -13,13 +13,13 @@
     <div class="container row">
         <div class="header-left">
             <a class="brand" href="index.html">CIPHER</a>
-            <nav class="site-nav">
+            <nav class="site-nav" aria-label="Main">
                 <a href="missions.html">Missions</a>
                 <a href="blackmarket.html">Black Market</a>
                 <a href="dashboard.html">Dashboard</a>
                 <a href="leaderboard.html">Leaderboard</a>
                 <a href="agents.html">Agents</a>
-                <a class="active" href="logs.html">Log</a>
+                <a class="active" href="logs.html" aria-current="page">Logs</a>
                 <a href="profile.html">Profile</a>
             </nav>
         </div>
@@ -35,8 +35,8 @@
     <p class="muted">Your recent activity.</p>
 
     <section class="filters section">
-        <input class="form-control search-field" type="text" id="search" placeholder="Search activity...">
-        <select class="form-control" id="event">
+        <input class="form-control search-field" type="text" id="search" aria-label="Search activity" placeholder="Search activity...">
+        <select class="form-control" id="event" aria-label="Filter by event">
             <option value="All">All Events</option>
             <option value="Login">Login</option>
             <option value="Logout">Logout</option>
@@ -55,12 +55,12 @@
         <table class="data-table" id="logs">
             <thead>
                 <tr>
-                    <th>Time</th>
-                    <th>Agent</th>
-                    <th>Event</th>
-                    <th>Details</th>
-                    <th>XP</th>
-                    <th>Coins</th>
+                    <th scope="col">Time</th>
+                    <th scope="col">Agent</th>
+                    <th scope="col">Event</th>
+                    <th scope="col">Details</th>
+                    <th scope="col">XP</th>
+                    <th scope="col">Coins</th>
                 </tr>
             </thead>
             <tbody id="logRows"></tbody>
@@ -71,7 +71,7 @@
 <footer class="site-footer">
   <div class="container row">
     <div><strong>CIPHER</strong> Academic Challenge Platform</div>
-    <nav class="footer-links"><a href="index.html">Home</a><a href="missions.html">Missions</a><a href="leaderboard.html">Leaderboard</a></nav>
+    <nav class="footer-links" aria-label="Footer"><a href="index.html">Home</a><a href="missions.html">Missions</a><a href="leaderboard.html">Leaderboard</a></nav>
   </div>
 </footer>
 <script src="js/data.js"></script>

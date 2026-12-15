@@ -5,6 +5,12 @@ const isEdit = editId !== null;
 const listPage = isBounty ? "bounties.html" : "missions.html";
 
 function applyType() {
+  document.body.classList.toggle("theme-dark", isBounty);
+  const section = isBounty ? "blackmarket.html" : "missions.html";
+  const activeLink = document.querySelector(`.site-nav a[href="${section}"]`);
+  activeLink.classList.add("active");
+  activeLink.setAttribute("aria-current", "location");
+
   if (isBounty) {
     document.title = "Post Bounty | CIPHER";
     $("createTitle").textContent = "Post a bounty";

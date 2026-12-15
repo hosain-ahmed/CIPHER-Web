@@ -1,0 +1,140 @@
+.profile-container {
+  width: 100%;
+  font: 13px/1.5 monospace;
+  overflow-wrap: anywhere;
+  max-width: 1100px;
+  margin: 20px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 20px;
+}
+
+/* Common Box Layout */
+.box {
+  background: white;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 20px;
+}
+
+.box-header {
+  background: #f1f5f9;
+  padding: 8px 15px;
+  font-size: 11px;
+  color: #64748b;
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+}
+
+.box-body {
+  padding: 15px;
+}
+
+/* Profile Hero & Stats */
+.agent-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.avatar-box {
+  background: #e0e7ff;
+  color: #3730a3;
+  padding: 20px;
+  font-weight: bold;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  background: #f8fafc;
+  padding: 10px;
+  border: 1px solid #e2e8f0;
+  text-align: center;
+}
+
+.stat-val {
+  font-weight: bold;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+/* Forms & Inputs */
+label {
+  display: block;
+  margin-top: 10px;
+  margin-bottom: 4px;
+  color: #475569;
+}
+
+input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+}
+
+.form-msg {
+  display: none;
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+.flex-inputs {
+  display: flex;
+  gap: 15px;
+}
+
+.flex-inputs div {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Right Column Elements */
+.glyphs {
+  display: flex;
+  gap: 10px;
+}
+
+.glyph-item {
+  flex: 1;
+  background: #eff6ff;
+  text-align: center;
+  padding: 10px;
+  border: 1px solid #bfdbfe;
+}
+
+.mission-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.badge-green {
+  background: #dcfce7;
+  color: #15803d;
+  padding: 2px 6px;
+  font-size: 11px;
+}
+
+.profile-container h1 { font-size: 20px; margin: 0 0 5px; }
+.profile-container p { margin: 0 0 10px; }
+.profile-container .btn { margin-top: 15px; }
+.profile-container input { font: inherit; }
+.profile-container small.muted { display: block; margin-top: 4px; }
+.account-status { color: #047857; }
+#statRank { color: #1d4ed8; }
+.box-header, .glyphs { flex-wrap: wrap; }
+.glyph-item { white-space: nowrap; }
+@media (max-width: 850px) {
+  .profile-container { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+@media (max-width: 540px) {
+  .flex-inputs { flex-direction: column; gap: 0; }
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .agent-card { flex-wrap: wrap; }
+}

@@ -14,13 +14,13 @@
     <div class="container row">
       <div class="header-left">
         <a class="brand" href="index.html">CIPHER</a>
-        <nav class="site-nav">
+        <nav class="site-nav" aria-label="Main">
           <a href="missions.html">Missions</a>
-          <a class="active" href="blackmarket.html">Black Market</a>
+          <a class="active" href="blackmarket.html" aria-current="location">Black Market</a>
           <a href="dashboard.html">Dashboard</a>
           <a href="leaderboard.html">Leaderboard</a>
           <a href="agents.html">Agents</a>
-          <a href="logs.html">Log</a>
+          <a href="logs.html">Logs</a>
           <a href="profile.html">Profile</a>
         </nav>
       </div>
@@ -34,10 +34,10 @@
   </header>
 
   <div class="subnav">
-    <nav class="container subnav-links mono">
+    <nav class="container subnav-links mono" aria-label="Black Market">
       <a href="blackmarket.html">Overview</a>
       <a href="shop.html">Shop</a>
-      <a class="active" href="bounties.html">Bounties</a>
+      <a class="active" href="bounties.html" aria-current="page">Bounties</a>
     </nav>
   </div>
 
@@ -49,7 +49,6 @@
         <a class="btn btn-primary" href="create.html?type=bounty">+ Post bounty</a>
       </div>
     </div>
-
 
     <div class="toolbar row section">
       <div class="tabs" id="tabs">
@@ -73,11 +72,11 @@
       <table class="data-table shop-table bounty-table">
         <thead>
           <tr>
-            <th>Title</th>
-            <th>Posted by</th>
-            <th>Reward</th>
-            <th>Status</th>
-            <th class="num">Action</th>
+            <th scope="col">Title</th>
+            <th scope="col">Posted by</th>
+            <th scope="col">Reward</th>
+            <th scope="col">Status</th>
+            <th scope="col" class="num">Action</th>
           </tr>
         </thead>
         <tbody id="bountyRows"></tbody>
@@ -92,7 +91,7 @@
   <footer class="site-footer">
   <div class="container row">
     <div><strong>CIPHER</strong> Academic Challenge Platform</div>
-    <nav class="footer-links"><a href="index.html">Home</a><a href="missions.html">Missions</a><a href="leaderboard.html">Leaderboard</a></nav>
+    <nav class="footer-links" aria-label="Footer"><a href="index.html">Home</a><a href="missions.html">Missions</a><a href="leaderboard.html">Leaderboard</a></nav>
   </div>
 </footer>
 

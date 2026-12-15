@@ -4,141 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CIPHER Agent Sign In</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background-color: #f3f4f6;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      margin: 0;
-    }
-
-    .card {
-      background: white;
-      width: 400px;
-      border-radius: 6px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-      overflow: hidden;
-    }
-
-    .card-header {
-      background: #eef2ff;
-      padding: 15px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: bold;
-    }
-
-    .card-body {
-      padding: 20px;
-    }
-
-    .alert {
-      background: #fee2e2;
-      color: #991b1b;
-      padding: 10px;
-      border-radius: 4px;
-      font-size: 12px;
-      margin-bottom: 15px;
-      position: relative;
-    }
-
-    .close-btn {
-      position: absolute;
-      right: 10px;
-      top: 5px;
-      cursor: pointer;
-    }
-
-    .form-group {
-      margin-bottom: 15px;
-    }
-
-    .form-group label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      font-weight: bold;
-      margin-bottom: 5px;
-    }
-
-    .input-box {
-      position: relative;
-    }
-
-    input[type="text"], input[type="password"] {
-      width: 100%;
-      padding: 8px;
-      border: 1px solid #ccc;
-      border-radius: 4px;
-      box-sizing: border-box;
-    }
-
-    .eye-icon {
-      position: absolute;
-      right: 10px;
-      top: 8px;
-      cursor: pointer;
-    }
-
-    .options {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      margin-bottom: 15px;
-    }
-
-    .btn {
-      width: 100%;
-      background: #2563eb;
-      color: white;
-      border: none;
-      padding: 10px;
-      border-radius: 4px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    .btn:hover {
-      background: #1d4ed8;
-    }
-
-    .info-box {
-      background: #f0fdf4;
-      color: #166534;
-      padding: 10px;
-      font-size: 12px;
-      margin-top: 15px;
-      border-radius: 4px;
-    }
-
-    .card-footer {
-      background: #eef2ff;
-      padding: 12px;
-      font-size: 12px;
-      display: flex;
-      justify-content: space-between;
-    }
-  </style>
+  <link rel="stylesheet" href="css/login.css">
 </head>
 <body>
 
-  <div class="card">
+  <main class="card">
 
     <div class="card-header">
-      <a href="index.html" style="color: inherit; text-decoration: none;">CIPHER v4.2.0</a>
+      <a href="index.html">CIPHER v4.2.0</a>
       <small>AGENT AUTHENTICATION</small>
     </div>
 
     <div class="card-body">
-      <h2>Agent Sign In</h2>
+      <h1>Agent Sign In</h1>
       <p>Preview only. Sign-in is unavailable.</p>
 
-      <div class="alert" id="errorBox" style="display: none;">
+      <div class="alert" id="errorBox">
         <button class="close-btn" type="button" aria-label="Dismiss">×</button>
         Sign-in is unavailable in this preview.
       </div>
@@ -146,7 +27,7 @@
       <form autocomplete="off">
 
         <div class="form-group">
-          <label><span>CODENAME</span><small>ASCII_ID</small></label>
+          <label for="codenameInput"><span>CODENAME</span><small>ASCII_ID</small></label>
           <input type="text" id="codenameInput" placeholder="Enter codename" autocomplete="off" required>
         </div>
 
@@ -154,7 +35,7 @@
           <label for="passInput">PASSWORD</label>
           <div class="input-box">
             <input type="password" id="passInput" placeholder="Enter password" autocomplete="off" required>
-            <button class="eye-icon" type="button" aria-label="Show password">👁</button>
+            <button class="eye-icon" type="button" aria-label="Show password" aria-pressed="false">👁</button>
           </div>
         </div>
 
@@ -176,9 +57,9 @@
       <span>RULES • STATUS</span>
     </div>
 
-  </div>
+  </main>
 
-  <script src="js/login.js"></script>
+<script src="js/login.js"></script>
 
 </body>
 </html>
