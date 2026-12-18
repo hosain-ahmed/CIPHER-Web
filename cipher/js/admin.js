@@ -38,14 +38,6 @@ function renderAgents() {
     }).join("");
 }
 
-function getTier(xp) {
-    if (xp >= 2400) return "Master";
-    if (xp >= 1800) return "Specialist";
-    if (xp >= 400) return "Candidate";
-    if (xp >= 300) return "Pupil";
-    return "Newbie";
-}
-
 function isToday(value) {
     const date = new Date(value);
     const today = new Date();
@@ -101,33 +93,8 @@ function renderDashboard() {
     }
 }
 
-function renderLeaderboard() {
-    const sorted = rankedUsers;
-    $("leaderboardAgentCount").textContent = sorted.length;
-    const minimumXp = sorted.length ? sorted[sorted.length - 1].xp : 0;
-    $("leaderboardMinXp").textContent = minimumXp + " XP";
-
-    if (sorted.length === 0) {
-        $("leaderboardRows").innerHTML =
-            '<tr><td colspan="5" class="muted">No agents yet.</td></tr>';
-        return;
-    }
-
-    $("leaderboardRows").innerHTML = sorted.map(function (user, index) {
-        return `
-            <tr data-codename="${escapeHtml(user.codename)}">
-                <td>${index + 1}</td>
-                <td>${escapeHtml(user.codename)}</td>
-                <td>${escapeHtml(getTier(user.xp || 0))}</td>
-                <td>${escapeHtml(user.xp || 0)}</td>
-                <td>${user === previewAgent ? previewSolves.length : escapeHtml(user.solved ?? "—")}</td>
-            </tr>`;
-    }).join("");
-}
-
 if ($("agents")) renderAgents();
 if ($("totalAgents")) renderDashboard();
-if ($("leaderboard")) renderLeaderboard();
 
 $("search")?.addEventListener("input", filterAgents);
 $("role")?.addEventListener("change", filterAgents);
