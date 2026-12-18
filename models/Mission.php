@@ -41,4 +41,64 @@ class Mission
         $stmt->execute([$userId]);
         return $stmt->fetchAll(PDO::FETCH_COLUMN);
     }
+
+    public function submitAnswer(int $userId, string $code, string $answer): array
+    {
+        $this->pdo->beginTransaction();
+        try {
+            // A second request for this account waits until the first one finishes.
+            $stmt = $this->pdo->prepare("SELECT id FROM users WHERE id = ? AND status = 'active' FOR UPDATE");
+            $stmt->execute([$userId]);
+            if (!$stmt->fetch()) {
+                $this->pdo->rollBack();
+                return ['status' => 'unauthorized', 'message' => 'Sign in required.'];
+            }
+
+            $stmt = $this->pdo->prepare('SELECT id, title, answer, xp, coins FROM missions
+                                         WHERE code = ? AND archived_at IS NULL FOR UPDATE');
+            $stmt->execute([$code]);
+            $mission = $stmt->fetch();
+            if (!$mission) {
+                $this->pdo->rollBack();
+                return ['status' => 'missing', 'message' => 'Mission no longer available.'];
+            }
+
+            $stmt = $this->pdo->prepare('SELECT user_id FROM mission_solves WHERE user_id = ? AND mission_id = ?');
+            $stmt->execute([$userId, $mission['id']]);
+            if ($stmt->fetch()) {
+                $this->pdo->rollBack();
+                return ['status' => 'duplicate', 'message' => 'Already solved. No additional rewards.'];
+            }
+
+            $xp = 0;
+            $coins = 0;
+            if ($answer === $mission['answer']) {
+                $xp = $mission['xp'];
+                $coins = $mission['coins'];
+                $stmt = $this->pdo->prepare('INSERT INTO mission_solves (user_id, mission_id, xp_earned, coins_earned)
+                                             VALUES (?, ?, ?, ?)');
+                $stmt->execute([$userId, $mission['id'], $xp, $coins]);
+
+                $stmt = $this->pdo->prepare('UPDATE users SET xp = xp + ?, coins = coins + ? WHERE id = ?');
+                $stmt->execute([$xp, $coins, $userId]);
+                $event = 'Mission Solved';
+                $result = ['status' => 'solved', 'message' => "Correct! +$xp XP and +$coins coins.",
+                           'xp' => $xp, 'coins' => $coins];
+            } else {
+                $event = 'Mission Failed';
+                $result = ['status' => 'incorrect', 'message' => 'Incorrect answer. Try again.'];
+            }
+
+            $stmt = $this->pdo->prepare('INSERT INTO activity_logs (user_id, event, details, xp, coins)
+                                         VALUES (?, ?, ?, ?, ?)');
+            $stmt->execute([$userId, $event, $mission['title'], $xp, $coins]);
+            $this->pdo->commit();
+            return $result;
+        } catch (Throwable $error) {
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
+            throw $error;
+        }
+    }
 }

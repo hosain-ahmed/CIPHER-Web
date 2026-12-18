@@ -27,7 +27,18 @@
       <?php } elseif ($solved) { ?>
         <p class="section status-solved">✓ SOLVED</p>
       <?php } else { ?>
-        <p class="section">Unsolved</p>
+        <form class="section" id="answerForm" method="post" action="submit-answer.php" autocomplete="off">
+          <input type="hidden" name="csrf" value="<?php echo csrfToken(); ?>">
+          <input type="hidden" name="code" value="<?php echo h($mission['code']); ?>">
+          <div class="form-group">
+            <label for="answer">Your answer (case-sensitive):</label>
+            <div class="answer-row">
+              <input class="form-control" id="answer" name="answer" maxlength="200" required>
+              <button class="btn btn-primary" type="submit">Submit answer</button>
+            </div>
+          </div>
+        </form>
+        <p id="result" role="status" hidden></p>
       <?php } ?>
     </article>
   <?php } ?>
