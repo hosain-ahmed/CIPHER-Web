@@ -32,7 +32,6 @@ body {
 }
 
 .alert {
-  display: none;
   background: #fee2e2;
   color: #991b1b;
   padding: 10px;

@@ -3,15 +3,17 @@ const toggle = document.querySelector(".eye-icon");
 const errorBox = document.getElementById("errorBox");
 
 toggle.addEventListener("click", function () {
-  passInput.type = passInput.type === "password" ? "text" : "password";
+  if (passInput.type === "password") {
+    passInput.type = "text";
+  } else {
+    passInput.type = "password";
+  }
   toggle.setAttribute("aria-pressed", passInput.type === "text");
 });
 
-document.querySelector(".close-btn").addEventListener("click", function () {
-  errorBox.style.display = "none";
-});
+if (errorBox) {
+  document.querySelector(".close-btn").addEventListener("click", function () {
+    errorBox.hidden = true;
+  });
+}
 
-passInput.form.addEventListener("submit", function (event) {
-  event.preventDefault();
-  errorBox.style.display = "block";
-});

@@ -77,10 +77,10 @@ input {
   background: #f8fafc;
 }
 
-.form-msg {
-  display: none;
-  margin-top: 10px;
-  font-size: 13px;
+.profile-container fieldset {
+  padding: 0;
+  border: 0;
+  min-width: 0;
 }
 
 .flex-inputs {
