@@ -1,0 +1,32 @@
+<?php
+// Run only against a disposable demo database.
+if (PHP_SAPI !== 'cli') {
+    exit;
+}
+require_once __DIR__ . '/../models/Admin.php';
+require_once __DIR__ . '/../models/ActivityLog.php';
+require_once __DIR__ . '/../models/User.php';
+
+db()->beginTransaction();
+try {
+    $agents = getAgents();
+    $activity = getRecentActivity();
+    if (count($agents) !== 3 || isset($agents[0]['password_hash'])
+        || count($activity) !== 1 || $activity[0]['codename'] !== '0xK3Y_N0D3') {
+        throw new RuntimeException('Unexpected demo agents or recent activity.');
+    }
+    db()->exec('UPDATE mission_solves SET solved_at = CURRENT_DATE - INTERVAL 1 DAY WHERE user_id = 2');
+    db()->exec('UPDATE missions SET archived_at = NOW() WHERE id = 1');
+    $totals = getDashboardTotals();
+    if ($totals['accounts'] !== 3 || $totals['missions'] !== 2 || $totals['solved_today'] !== 0) {
+        throw new RuntimeException('Unexpected dashboard totals.');
+    }
+    if (updateAgentStatus(1, 'locked') || updateAgentStatus(999, 'locked')
+        || !updateAgentStatus(2, 'locked') || activeUserById(2)
+        || updateAgentStatus(2, 'locked') || !updateAgentStatus(2, 'active') || !activeUserById(2)) {
+        throw new RuntimeException('Unexpected account status change.');
+    }
+} finally {
+    db()->rollBack();
+}
+echo "Admin checks passed.\n";

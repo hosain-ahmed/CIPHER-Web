@@ -1,6 +1,27 @@
 <?php
 require_once __DIR__ . '/../config/database.php';
 
+function getDashboardTotals(): array
+{
+    return db()->query('SELECT
+        (SELECT COUNT(*) FROM users) AS accounts,
+        (SELECT COUNT(*) FROM missions WHERE archived_at IS NULL) AS missions,
+        (SELECT COUNT(*) FROM mission_solves
+         WHERE solved_at >= CURRENT_DATE AND solved_at < CURRENT_DATE + INTERVAL 1 DAY) AS solved_today')->fetch();
+}
+
+function getAgents(): array
+{
+    return db()->query('SELECT id, codename, email, role, status FROM users ORDER BY codename')->fetchAll();
+}
+
+function updateAgentStatus(int $agentId, string $status): bool
+{
+    $query = db()->prepare("UPDATE users SET status = ? WHERE id = ? AND role = 'user' AND status <> ?");
+    $query->execute([$status, $agentId, $status]);
+    return $query->rowCount() === 1;
+}
+
 function getLeaderboard(): array
 {
     // Only XP determines rank. Codename orders agents within a tie.

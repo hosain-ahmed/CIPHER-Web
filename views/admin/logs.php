@@ -42,7 +42,7 @@ require __DIR__ . '/../../includes/header.php';
           <tr>
             <td><?php echo h($entry['created_at']); ?></td>
             <td><?php echo h($user['codename']); ?></td>
-            <td class="searchable"><?php echo h($entry['event']); ?></td>
+            <td class="searchable filter-value"><?php echo h($entry['event']); ?></td>
             <td class="searchable"><?php echo h($entry['details']); ?></td>
             <td><?php echo signedAmount($entry['xp']); ?></td>
             <td><?php echo signedAmount($entry['coins']); ?></td>

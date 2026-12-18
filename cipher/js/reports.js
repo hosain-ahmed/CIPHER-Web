@@ -1,5 +1,5 @@
 const search = document.getElementById("search");
-const eventFilter = document.getElementById("event");
+const filter = document.querySelector(".filters select");
 const rows = document.querySelectorAll("tbody tr");
 
 function filterRows() {
@@ -16,8 +16,8 @@ function filterRows() {
                 matchesText = true;
             }
         }
-        const matchesEvent = !eventFilter || !eventFilter.value || cells[0].textContent === eventFilter.value;
-        row.hidden = !matchesText || !matchesEvent;
+        const matchesFilter = !filter || !filter.value || row.querySelector(".filter-value").textContent === filter.value;
+        row.hidden = !matchesText || !matchesFilter;
         if (!row.hidden) {
             matches++;
         }
@@ -26,13 +26,13 @@ function filterRows() {
 }
 
 search.addEventListener("input", filterRows);
-if (eventFilter) {
-    eventFilter.addEventListener("change", filterRows);
+if (filter) {
+    filter.addEventListener("change", filterRows);
 }
 document.getElementById("clearFilter").addEventListener("click", function () {
     search.value = "";
-    if (eventFilter) {
-        eventFilter.value = "";
+    if (filter) {
+        filter.value = "";
     }
     filterRows();
 });
