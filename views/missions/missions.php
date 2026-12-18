@@ -35,6 +35,9 @@
         </select>
       <?php } ?>
       <button class="btn" id="btnReset">Reset</button>
+      <?php if ($user && $user['role'] === 'admin') { ?>
+        <a class="btn btn-primary" id="btnCreate" href="create.php">+ Create Mission</a>
+      <?php } ?>
     </div>
   </section>
   <div class="table-wrap section">

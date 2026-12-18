@@ -19,7 +19,18 @@ foreach ($missions as $row) {
 }
 db()->beginTransaction();
 try {
-    db()->exec('UPDATE missions SET archived_at = NOW() WHERE id = 1');
+    $mission = $model->getMissionByCode('C-101');
+    $mission['code'] = 'TEST-1';
+    if (!$model->createMission($mission, 'first') || $model->createMission($mission, 'second')) {
+        throw new RuntimeException('Create or duplicate handling failed.');
+    }
+    $mission['title'] = 'Updated';
+    if (!$model->updateMission($mission, '') || $model->getMissionByCode('TEST-1')['title'] !== 'Updated') {
+        throw new RuntimeException('Mission update failed.');
+    }
+    if (!$model->archiveMission('TEST-1') || $model->archiveMission('TEST-1') || !$model->archiveMission('C-101')) {
+        throw new RuntimeException('Archive failed.');
+    }
     if ($model->getMissionByCode('C-101') || $model->getSolvedCodes(2) || count($model->getAllMissions()) !== 2) {
         throw new RuntimeException('Archived mission still visible.');
     }

@@ -40,6 +40,18 @@
         </form>
         <p id="result" role="status" hidden></p>
       <?php } ?>
+      <?php if ($user && $user['role'] === 'admin') { ?>
+        <section class="panel section">
+          <div class="mono muted small-text">ADMIN</div>
+          <p>Archiving hides the mission but keeps existing solves and rewards.</p>
+          <form action="archive.php" method="post" class="row">
+            <a class="btn" id="btnEdit" href="create.php?id=<?php echo rawurlencode($mission['code']); ?>">Edit mission</a>
+            <input type="hidden" name="csrf" value="<?php echo csrfToken(); ?>">
+            <input type="hidden" name="code" value="<?php echo h($mission['code']); ?>">
+            <button class="btn" type="submit" id="btnArchive">Archive mission</button>
+          </form>
+        </section>
+      <?php } ?>
     </article>
   <?php } ?>
 </main>

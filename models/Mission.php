@@ -42,6 +42,47 @@ class Mission
         return $stmt->fetchAll(PDO::FETCH_COLUMN);
     }
 
+    public function createMission(array $mission, string $answer): bool
+    {
+        $sql = 'INSERT INTO missions (code, title, subtitle, category, difficulty, description,
+                                      payload, hint, xp, coins, answer)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)';
+        $stmt = $this->pdo->prepare($sql);
+        try {
+            $stmt->execute([$mission['code'], $mission['title'], $mission['subtitle'], $mission['category'],
+                            $mission['difficulty'], $mission['description'], $mission['payload'], $mission['hint'],
+                            $mission['xp'], $mission['coins'], $answer]);
+            return true;
+        } catch (PDOException $error) {
+            if ($error->errorInfo[1] === 1062) {
+                return false;
+            }
+            throw $error;
+        }
+    }
+
+    public function updateMission(array $mission, string $answer): bool
+    {
+        // A blank replacement keeps the stored answer without sending it to the editor.
+        $sql = "UPDATE missions SET title = ?, subtitle = ?, category = ?, difficulty = ?,
+                description = ?, payload = ?, hint = ?, xp = ?, coins = ?,
+                answer = CASE WHEN ? = '' THEN answer ELSE ? END
+                WHERE code = ? AND archived_at IS NULL";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([$mission['title'], $mission['subtitle'], $mission['category'], $mission['difficulty'],
+                        $mission['description'], $mission['payload'], $mission['hint'], $mission['xp'],
+                        $mission['coins'], $answer, $answer, $mission['code']]);
+        // MySQL also reports zero changed rows when the submitted values are unchanged.
+        return $stmt->rowCount() === 1 || $this->getMissionByCode($mission['code']) !== false;
+    }
+
+    public function archiveMission(string $code): bool
+    {
+        $stmt = $this->pdo->prepare('UPDATE missions SET archived_at = NOW() WHERE code = ? AND archived_at IS NULL');
+        $stmt->execute([$code]);
+        return $stmt->rowCount() === 1;
+    }
+
     public function submitAnswer(int $userId, string $code, string $answer): array
     {
         $this->pdo->beginTransaction();
