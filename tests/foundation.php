@@ -18,7 +18,8 @@ signIn(2);
 check(requireUser()['role'] === 'user', 'Expected demo agent');
 signIn(3);
 check(currentUser() === null && !isset($_SESSION['user_id']), 'Locked session was not cleared');
-foreach (featuredMissions() as $mission) {
+$missionModel = new Mission(db());
+foreach ($missionModel->featuredMissions() as $mission) {
     check(!array_key_exists('answer', $mission), 'Answer exposed in featured missions');
 }
 echo "Foundation checks passed.\n";

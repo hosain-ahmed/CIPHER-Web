@@ -54,6 +54,8 @@ function onPageChange(callback) {
   });
 }
 
-setText("navAgent", previewAgent.codename);
-setText("navCoins", previewAgent.coins + " Coins");
-setText("balance", previewAgent.coins + " Coins");
+if (typeof previewAgent !== "undefined") {
+  setText("navAgent", previewAgent.codename);
+  setText("navCoins", previewAgent.coins + " Coins");
+  setText("balance", previewAgent.coins + " Coins");
+}
