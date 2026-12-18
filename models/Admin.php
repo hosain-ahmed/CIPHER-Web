@@ -12,7 +12,31 @@ function getDashboardTotals(): array
 
 function getAgents(): array
 {
-    return db()->query('SELECT id, codename, email, role, status FROM users ORDER BY codename')->fetchAll();
+    return db()->query('SELECT id, codename, email, role, status,
+                        EXISTS (SELECT 1 FROM mission_solves WHERE user_id = users.id)
+                        OR EXISTS (SELECT 1 FROM activity_logs WHERE user_id = users.id) AS has_history
+                        FROM users ORDER BY codename')->fetchAll();
+}
+
+function deleteLockedAgent(int $agentId): bool
+{
+    $query = db()->prepare("DELETE FROM users WHERE id = ? AND role = 'user' AND status = 'locked'
+                            AND NOT EXISTS (SELECT 1 FROM mission_solves WHERE user_id = users.id)
+                            AND NOT EXISTS (SELECT 1 FROM activity_logs WHERE user_id = users.id)");
+    $query->execute([$agentId]);
+    return $query->rowCount() === 1;
+}
+
+function demoteAdmin(int $adminId, int $targetId): bool
+{
+    // Recheck the acting admin in the same write. ID 1 is the built-in admin in seed.sql.
+    $query = db()->prepare("UPDATE users target JOIN users actor ON actor.id = ?
+                            SET target.role = 'user'
+                            WHERE actor.role = 'admin' AND actor.status = 'active'
+                            AND target.id = ? AND target.role = 'admin'
+                            AND target.id <> actor.id AND target.id <> 1");
+    $query->execute([$adminId, $targetId]);
+    return $query->rowCount() === 1;
 }
 
 function updateAgentStatus(int $agentId, string $status): bool

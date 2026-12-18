@@ -23,8 +23,21 @@ try {
     }
     if (updateAgentStatus(1, 'locked') || updateAgentStatus(999, 'locked')
         || !updateAgentStatus(2, 'locked') || activeUserById(2)
+        || deleteLockedAgent(2)
         || updateAgentStatus(2, 'locked') || !updateAgentStatus(2, 'active') || !activeUserById(2)) {
         throw new RuntimeException('Unexpected account status change.');
+    }
+    if (deleteLockedAgent(1) || demoteAdmin(1, 1) || demoteAdmin(1, 3)
+        || !deleteLockedAgent(3) || deleteLockedAgent(3) || count(getAgents()) !== 2) {
+        throw new RuntimeException('Unexpected deletion or role change.');
+    }
+    db()->exec("INSERT INTO users (codename, full_name, email, password_hash, role)
+                VALUES ('other_admin', 'Test', 'other@example.test', 'unused', 'admin')");
+    $otherId = (int) db()->lastInsertId();
+    if (demoteAdmin($otherId, 1) || demoteAdmin($otherId, $otherId) || demoteAdmin(2, $otherId)
+        || !demoteAdmin(1, $otherId) || activeUserById($otherId)['role'] !== 'user'
+        || deleteLockedAgent($otherId)) {
+        throw new RuntimeException('Unexpected administrator permissions.');
     }
 } finally {
     db()->rollBack();

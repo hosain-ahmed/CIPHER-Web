@@ -3,7 +3,7 @@
   <h1>Dashboard</h1>
   <section class="columns section">
     <div class="info-card">
-      <div class="mono muted small">TOTAL AGENTS</div>
+      <div class="mono muted small">TOTAL ACCOUNTS</div>
       <h3 id="totalAgents"><?php echo (int) $totals['accounts']; ?></h3>
     </div>
     <div class="info-card">
