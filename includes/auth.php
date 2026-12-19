@@ -55,16 +55,21 @@ function csrfToken(): string
     return $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
 }
 
-function requirePost(): void
+function requirePost(bool $json = false): void
 {
+    $token = $_POST['csrf'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
         header('Allow: POST');
         http_response_code(405);
-        exit('POST required.');
-    }
-    $token = $_POST['csrf'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
-    if (!is_string($token) || !hash_equals(csrfToken(), $token)) {
+        $message = 'POST required.';
+    } elseif (!is_string($token) || !hash_equals(csrfToken(), $token)) {
         http_response_code(403);
-        exit('Invalid form token. Reload the page.');
+        $message = 'Invalid form token. Reload the page.';
+    } else {
+        return;
     }
+    if ($json) {
+        exit(json_encode(['status' => 'error', 'message' => $message]));
+    }
+    exit($message);
 }
