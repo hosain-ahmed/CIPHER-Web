@@ -34,6 +34,7 @@ h1 {
 }
 
 .field {
+  min-width: 0;
   margin-bottom: 18px;
   flex: 1;
 }
@@ -101,10 +102,6 @@ input.valid {
   color: #047857;
 }
 
-.status.bad {
-  color: #dc2626;
-}
-
 .pledge {
   background: #eef2ff;
   padding: 12px;
@@ -151,7 +148,7 @@ a:focus-visible {
   color: #1d4ed8;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 540px) {
   .row {
     flex-direction: column;
     gap: 0;

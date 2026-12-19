@@ -1,5 +1,3 @@
-
-
 body.theme-dark{
   background-color:#0a0f1a;
   color:#e8edf7;
@@ -14,23 +12,21 @@ body.theme-dark .brand{ color:#ffffff; }
 body.theme-dark .site-nav a{ color:#9aa6bd; }
 body.theme-dark .site-nav a:hover{ color:#ffffff; text-decoration:none; }
 body.theme-dark .site-nav .active{ color:#3b82f6; border-bottom:0; font-weight:normal; }
-body.theme-dark .nav-logout{ color:#9aa6bd; }
 body.theme-dark .site-footer{ color:#9aa6bd; }
 body.theme-dark .site-footer a{ color:#9aa6bd; }
 body.theme-dark .site-footer strong{ color:#ffffff; }
 
 body.theme-dark .accent{ color:#3b82f6; }
 body.theme-dark .dot{ color:#3a4663; margin:0 8px; }
-body.theme-dark .nav-logout{ margin-left:16px; padding-left:16px; border-left:1px solid #2a3550; }
-body.theme-dark .footer-line{ display:flex; align-items:center; font-size:14px; }
+body.theme-dark .nav-logout{ color:#9aa6bd; margin-left:16px; padding-left:16px; border-left:1px solid #2a3550; }
 
 body.theme-dark .subnav{
   background-color:#0e1628;
   border-bottom:1px solid #1c2740;
 }
-body.theme-dark .subnav .site-nav{ gap:32px; }
-body.theme-dark .subnav .site-nav a{ display:block; padding:14px 0 12px; }
-body.theme-dark .subnav .site-nav .active{
+body.theme-dark .subnav-links{ gap:32px; }
+body.theme-dark .subnav-links a{ color:#c4cee0; display:block; padding:14px 0 12px; }
+body.theme-dark .subnav-links .active{
   color:#3b82f6;
   border-bottom:2px solid #3b82f6;
 }
@@ -71,7 +67,6 @@ body.theme-dark .data-table th{ background-color:#131d33; border-color:#1c2740; 
 body.theme-dark .data-table td{ border-color:#1c2740; }
 body.theme-dark .alert-info{ background-color:#13203a; border-color:#25407a; color:#e8edf7; }
 body.theme-dark .alert-error{ background-color:#3a1518; border-color:#7f1d1d; color:#fecaca; }
-body.theme-dark .alert-success{ background-color:#0b2e26; border-color:#0f766e; color:#a7f3d0; }
 
 body.theme-dark .market-head{
   padding-bottom:28px;
@@ -104,18 +99,16 @@ body.theme-dark .btn-buy{ padding:6px 16px; font-size:14px; }
 body.theme-dark .btn:disabled{
   background-color:#1a2338;
   border-color:#2a3550;
-  color:#5d6a85;
+  color:#9aa6bd;
   cursor:not-allowed;
 }
-body.theme-dark .footer-line .push{ margin-left:auto; color:#5d6a85; }
-body.theme-dark .subnav .mono a{ font-size:14px; }
 
 body.theme-dark .market-head.center{ align-items:center; }
-body.theme-dark .head-actions{ display:flex; align-items:center; gap:24px; }
+body.theme-dark .head-actions{ display:flex; flex-wrap:wrap; align-items:center; gap:24px; }
 body.theme-dark .balance.plain{ padding:0; background:none; border:0; }
 
 body.theme-dark .toolbar{ margin-top:28px; gap:16px; flex-wrap:wrap; }
-body.theme-dark .toolbar-right{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+body.theme-dark .toolbar-right{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; max-width:100%; }
 body.theme-dark .tabs{ display:flex; gap:6px; }
 body.theme-dark .tabs button{
   padding:8px 14px;
@@ -156,7 +149,7 @@ body.theme-dark .search-box input{
 body.theme-dark .search-box:focus-within{ border-color:#3b82f6; }
 body.theme-dark .toolbar-right .form-control{ width:200px; background-color:#0e1628; border-radius:4px; }
 
-body.theme-dark .bounty-table td{ padding:16px 20px; }
+body.theme-dark .bounty-table td,
 body.theme-dark .bounty-table th{ padding:16px 20px; }
 body.theme-dark .bounty-table .reward{ color:#60a5fa; }
 body.theme-dark .bounty-table .view-link{ color:#60a5fa; }
@@ -185,4 +178,13 @@ body.theme-dark .pagination button{
   font-size:13px;
 }
 body.theme-dark .pagination button.active{ background-color:#2563eb; color:#ffffff; }
-body.theme-dark .pagination button:disabled{ color:#5d6a85; }
+body.theme-dark .pagination button:disabled{ color:#9aa6bd; }
+body.theme-dark .data-table tbody tr:hover{ background-color:#18243b; }
+body.theme-dark .subbar{ border-color:#2a3550; }
+body.theme-dark :focus-visible{ outline-color:#93c5fd; }
+@media (max-width:480px){
+  body.theme-dark .head-actions{ gap:12px; justify-content:center; }
+  body.theme-dark .tabs button{ padding:8px; }
+  body.theme-dark .toolbar-right .form-control{ width:100%; }
+  body.theme-dark .subnav-links{ gap:18px; }
+}

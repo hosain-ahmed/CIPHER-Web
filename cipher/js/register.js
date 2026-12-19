@@ -5,9 +5,6 @@ const email = document.getElementById("email");
 const password = document.getElementById("password");
 const confirmPassword = document.getElementById("confirmPassword");
 const codenameStatus = document.getElementById("codenameStatus");
-const successMessage = document.getElementById("successMessage");
-
-const takenCodenames = ["admin", "root", "agent007"];
 
 function setError(input, message) {
   const errorBox = document.getElementById(input.id + "Error");
@@ -26,13 +23,7 @@ function checkCodename() {
     return setError(codename, "Use 3-16 letters, numbers or underscores.");
   }
 
-  if (takenCodenames.includes(value.toLowerCase()) || CIPHER.findUser(value)) {
-    codenameStatus.textContent = "TAKEN";
-    codenameStatus.classList.add("bad");
-    return setError(codename, "This codename is already taken.");
-  }
-
-  codenameStatus.textContent = "AVAILABLE";
+  codenameStatus.textContent = "VALID FORMAT";
   codenameStatus.classList.add("ok");
   return setError(codename, "");
 }
@@ -45,7 +36,7 @@ function checkFullName() {
 }
 
 function checkEmail() {
-  if (!/^\S+@\S+\.\S+$/.test(email.value.trim())) {
+  if (!email.validity.valid || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
     return setError(email, "Enter a valid email address.");
   }
   return setError(email, "");
@@ -69,10 +60,7 @@ function checkConfirmPassword() {
   return setError(confirmPassword, "");
 }
 
-async function handleSubmit(event) {
-  event.preventDefault();
-  successMessage.textContent = "";
-
+function handleSubmit(event) {
   const results = [
     checkCodename(),
     checkFullName(),
@@ -82,39 +70,18 @@ async function handleSubmit(event) {
   ];
 
   if (results.includes(false)) {
-    return;
+    event.preventDefault();
   }
-
-  const newUser = {
-    codename: codename.value.trim(),
-    fullName: fullName.value.trim(),
-    email: email.value.trim(),
-    role: "user",
-    status: "Active",
-    xp: 0,
-    coins: 100,
-    passwordHash: await CIPHER.hashPassword(password.value)
-  };
-
-  CIPHER.saveUser(newUser);
-
-  successMessage.textContent = "Account created. Redirecting to sign in...";
-  form.reset();
-
-  document.querySelectorAll("input").forEach(function (input) {
-    input.classList.remove("valid", "invalid");
-  });
-  codenameStatus.textContent = "";
-
-  setTimeout(function () {
-    window.location.href = "login.html";
-  }, 900);
 }
 
 codename.addEventListener("input", checkCodename);
 fullName.addEventListener("input", checkFullName);
 email.addEventListener("input", checkEmail);
-password.addEventListener("input", checkPassword);
+password.addEventListener("input", function () {
+  checkPassword();
+  if (confirmPassword.value) checkConfirmPassword();
+});
 confirmPassword.addEventListener("input", checkConfirmPassword);
 
 form.addEventListener("submit", handleSubmit);
+

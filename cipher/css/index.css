@@ -1,0 +1,94 @@
+.hero h1, .hero h2, .hero p, .features h3, .features p { margin: 0; }
+.hero .btn { margin-bottom: 6px; }
+.hero-card small { float: right; color: #566174; }
+.hero-card h2 { font-size: 18px; margin-top: 10px; }
+.hero-card p, .features p { font-size: 13px; color: #566174; margin-top: 5px; }
+.sample-meta { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: #566174; }
+.missions-section td:first-child { font-weight: bold; }
+.missions-section h2 { font-size: 18px; }
+/* Hero Section */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  padding: 50px 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.hero-text {
+  width: 55%;
+}
+
+.hero-text h1 {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.hero-text p {
+  color: #666;
+  margin-bottom: 25px;
+}
+
+/* Sample Card */
+.hero-card {
+  width: 38%;
+  background: white;
+  border: 1px solid #e0e0e0;
+  padding: 20px;
+  border-radius: 6px;
+}
+
+.tag {
+  background-color: #e0f2fe;
+  color: #0369a1;
+  padding: 4px 8px;
+  font-size: 12px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+.code-box {
+  background-color: #f1f5f9;
+  color: #1e3a8a;
+  text-align: center;
+  padding: 15px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin: 15px 0;
+  border-radius: 4px;
+}
+
+/* Features Section */
+.features {
+  display: flex;
+  justify-content: space-between;
+  padding: 30px 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+  border-top: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.feature-item {
+  width: 30%;
+}
+
+.feature-num {
+  color: #1a56db;
+  font-weight: bold;
+}
+
+/* Missions Table Section */
+.missions-section {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 40px;
+}
+
+@media (max-width: 760px) {
+  .hero, .features, .missions-section { padding: 24px 5%; margin: 0; }
+  .hero, .features { flex-direction: column; gap: 24px; }
+  .hero-text, .hero-card, .feature-item { width: 100%; }
+  .hero-text h1 { font-size: 30px; }
+}

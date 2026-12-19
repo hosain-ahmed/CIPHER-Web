@@ -8,25 +8,25 @@
   <link rel="stylesheet" href="css/extra.css">
   <link rel="stylesheet" href="css/dark.css">
 </head>
-<body data-type="bounty">
+<body class="theme-dark" data-type="bounty">
 
   <header class="site-header">
     <div class="container row">
       <div class="header-left">
-        <a class="brand" href="index.html">CIPHER</a>
-        <nav class="site-nav">
+        <a class="brand" href="index.php">CIPHER</a>
+        <nav class="site-nav" aria-label="Main">
           <a href="missions.html">Missions</a>
-          <a class="active" href="blackmarket.html">Black Market</a>
-          <a data-admin href="dashboard.html">Dashboard</a>
+          <a class="active" href="blackmarket.html" aria-current="location">Black Market</a>
+          <a href="dashboard.html">Dashboard</a>
           <a href="leaderboard.html">Leaderboard</a>
-          <a data-admin href="agents.html">Agents</a>
-          <a href="logs.html">Log</a>
+          <a href="agents.html">Agents</a>
+          <a href="logs.html">Logs</a>
           <a href="profile.html">Profile</a>
         </nav>
       </div>
       <div class="mono muted">
         AGENT <span id="navAgent">-</span>
-        <a href="login.html?logout=1" class="nav-logout">Log out</a>
+        <a href="login.html" class="nav-logout">Log in</a>
       </div>
     </div>
   </header>
@@ -45,7 +45,7 @@
       <p class="mission-desc" id="mDesc"></p>
 
       <div class="section">
-        <button class="btn btn-primary" id="btnClaim" type="button">Claim bounty</button>
+        <button class="btn btn-primary" id="btnClaim" type="button" disabled>Claim bounty (preview)</button>
         <div id="claimResult" class="alert section" hidden></div>
       </div>
     </article>
@@ -54,11 +54,12 @@
   <footer class="site-footer">
   <div class="container row">
     <div><strong>CIPHER</strong> Academic Challenge Platform</div>
-    <nav class="footer-links"><a href="#">About</a><a href="#">Format Standards</a><a href="#">Rules</a></nav>
+    <nav class="footer-links" aria-label="Footer"><a href="index.php">Home</a><a href="missions.html">Missions</a><a href="leaderboard.html">Leaderboard</a></nav>
   </div>
 </footer>
 
   <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
   <script src="js/missionfiles/mission.js"></script>
 </body>
 </html>

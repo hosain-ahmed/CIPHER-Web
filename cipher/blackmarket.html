@@ -6,21 +6,21 @@
   <title>Black Market | CIPHER</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/extra.css">
-  <link rel="stylesheet" href="css/dark.css">   
+  <link rel="stylesheet" href="css/dark.css">
 </head>
 <body class="theme-dark">
 
   <header class="site-header">
     <div class="container row">
       <div class="header-left">
-        <a class="brand" href="index.html">CIPHER</a>
-        <nav class="site-nav">
+        <a class="brand" href="index.php">CIPHER</a>
+        <nav class="site-nav" aria-label="Main">
           <a href="missions.html">Missions</a>
-          <a class="active" href="blackmarket.html">Black Market</a>
-          <a data-admin href="dashboard.html">Dashboard</a>
+          <a class="active" href="blackmarket.html" aria-current="page">Black Market</a>
+          <a href="dashboard.html">Dashboard</a>
           <a href="leaderboard.html">Leaderboard</a>
-          <a data-admin href="agents.html">Agents</a>
-          <a href="logs.html">Log</a>
+          <a href="agents.html">Agents</a>
+          <a href="logs.html">Logs</a>
           <a href="profile.html">Profile</a>
         </nav>
       </div>
@@ -28,15 +28,14 @@
         Agent <span id="navAgent">-</span>
         <span class="dot">&middot;</span>
         <span class="accent" id="navCoins">0 Coins</span>
-        <a href="login.html?logout=1" class="nav-logout">Log out</a>
+        <a href="login.html" class="nav-logout">Log in</a>
       </div>
     </div>
   </header>
 
-  
   <div class="subnav">
-    <nav class="container subnav-links">
-      <a class="active" href="blackmarket.html">Overview</a>
+    <nav class="container subnav-links mono" aria-label="Black Market">
+      <a class="active" href="blackmarket.html" aria-current="page">Overview</a>
       <a href="shop.html">Shop</a>
       <a href="bounties.html">Bounties</a>
     </nav>
@@ -68,11 +67,11 @@
   <footer class="site-footer">
   <div class="container row">
     <div><strong>CIPHER</strong> Academic Challenge Platform</div>
-    <nav class="footer-links"><a href="#">About</a><a href="#">Format Standards</a><a href="#">Rules</a></nav>
+    <nav class="footer-links" aria-label="Footer"><a href="index.php">Home</a><a href="missions.html">Missions</a><a href="leaderboard.html">Leaderboard</a></nav>
   </div>
 </footer>
 
   <script src="js/data.js"></script>
-  <script src="js/missionfiles/market.js"></script>
+  <script src="js/common.js"></script>
 </body>
 </html>
