@@ -5,7 +5,6 @@ const email = document.getElementById("email");
 const password = document.getElementById("password");
 const confirmPassword = document.getElementById("confirmPassword");
 const codenameStatus = document.getElementById("codenameStatus");
-const successMessage = document.getElementById("successMessage");
 
 function setError(input, message) {
   const errorBox = document.getElementById(input.id + "Error");
@@ -62,9 +61,6 @@ function checkConfirmPassword() {
 }
 
 function handleSubmit(event) {
-  event.preventDefault();
-  successMessage.textContent = "";
-
   const results = [
     checkCodename(),
     checkFullName(),
@@ -74,10 +70,8 @@ function handleSubmit(event) {
   ];
 
   if (results.includes(false)) {
-    return;
+    event.preventDefault();
   }
-
-  successMessage.textContent = "Preview only. No account was created.";
 }
 
 codename.addEventListener("input", checkCodename);
@@ -90,3 +84,4 @@ password.addEventListener("input", function () {
 confirmPassword.addEventListener("input", checkConfirmPassword);
 
 form.addEventListener("submit", handleSubmit);
+
