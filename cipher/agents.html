@@ -1,75 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>CIPHER Agents</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/extra.css">
+  <meta charset="UTF-8">
+  <meta http-equiv="refresh" content="0; url=agents.php">
+  <title>Agents | CIPHER</title>
 </head>
-<body>
-
-<header class="site-header">
-    <div class="container row">
-        <div class="header-left">
-            <a class="brand" href="index.php">CIPHER</a>
-            <nav class="site-nav" aria-label="Main">
-                <a href="missions.html">Missions</a>
-                <a href="blackmarket.html">Black Market</a>
-                <a href="dashboard.html">Dashboard</a>
-                <a href="leaderboard.html">Leaderboard</a>
-                <a class="active" href="agents.html" aria-current="page">Agents</a>
-                <a href="logs.html">Logs</a>
-                <a href="profile.html">Profile</a>
-            </nav>
-        </div>
-        <div class="mono muted">
-            AGENT <span id="navAgent">-</span>
-            <a href="login.html" class="nav-logout">Log in</a>
-        </div>
-    </div>
-</header>
-
-<main class="container page">
-    <h1>Agents</h1>
-
-    <section class="filters section">
-        <button class="btn btn-primary" disabled>+ Add User (preview)</button>
-        <input class="form-control search-field" type="text" id="search" aria-label="Search agents"
-               placeholder="Search codename...">
-        <select class="form-control" id="role" aria-label="Filter by role">
-            <option value="All">All Roles</option>
-            <option value="Agent">Agent</option>
-            <option value="Admin">Admin</option>
-        </select>
-    </section>
-
-    <div class="table-wrap section">
-        <table class="data-table" id="agents">
-            <thead>
-                <tr>
-                    <th scope="col">Codename</th>
-                    <th scope="col">Email</th>
-                    <th scope="col">Role</th>
-                    <th scope="col">Status</th>
-                    <th scope="col">Action</th>
-                </tr>
-            </thead>
-            <tbody id="agentRows"></tbody>
-        </table>
-    </div>
-    <p id="noMatches" role="status" class="muted" hidden>No agents match these filters.</p>
-</main>
-
-<footer class="site-footer">
-  <div class="container row">
-    <div><strong>CIPHER</strong> Academic Challenge Platform</div>
-    <nav class="footer-links" aria-label="Footer"><a href="index.php">Home</a><a href="missions.html">Missions</a><a href="leaderboard.html">Leaderboard</a></nav>
-  </div>
-</footer>
-<script src="js/data.js"></script>
-<script src="js/common.js"></script>
-<script src="js/admin.js"></script>
-
-</body>
+<body><a href="agents.php">Agents</a></body>
 </html>
