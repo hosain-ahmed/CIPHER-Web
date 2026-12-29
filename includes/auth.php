@@ -30,6 +30,11 @@ function currentUser(): ?array
     return $user;
 }
 
+function isAgent(?array $user): bool
+{
+    return $user !== null && $user['role'] === 'user';
+}
+
 function requireUser(): array
 {
     $user = currentUser();

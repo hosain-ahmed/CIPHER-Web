@@ -23,10 +23,10 @@
         </div>
       <?php } ?>
       <?php if (!$user) { ?>
-        <p class="section"><a href="<?php echo page('login'); ?>">Log in</a> to submit an answer.</p>
-      <?php } elseif ($solved) { ?>
+        <p class="section"><a href="<?php echo page('login'); ?>">Log in as an agent</a> to submit an answer.</p>
+      <?php } elseif (isAgent($user) && $solved) { ?>
         <p class="section status-solved">✓ SOLVED</p>
-      <?php } else { ?>
+      <?php } elseif (isAgent($user)) { ?>
         <form class="section" id="answerForm" method="post" action="submit-answer.php" autocomplete="off">
           <input type="hidden" name="csrf" value="<?php echo csrfToken(); ?>">
           <input type="hidden" name="code" value="<?php echo h($mission['code']); ?>">

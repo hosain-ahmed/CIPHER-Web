@@ -1,4 +1,3 @@
--- Local classroom fixtures only. Import once into a fresh schema.
 USE cipher;
 START TRANSACTION;
 
@@ -15,3 +14,5 @@ INSERT INTO missions (id, code, title, category, difficulty, description, payloa
 INSERT INTO mission_solves (user_id, mission_id, xp_earned, coins_earned) VALUES (2, 1, 50, 15);
 INSERT INTO activity_logs (user_id, event, details, xp, coins) VALUES (2, 'Mission Solved', 'Caesar''s First Shift', 50, 15);
 COMMIT;
+
+

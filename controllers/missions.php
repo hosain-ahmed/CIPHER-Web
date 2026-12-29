@@ -5,7 +5,7 @@ $user = currentUser();
 $missionModel = new Mission(db());
 $missions = $missionModel->getAllMissions();
 $solvedCodes = [];
-if ($user) {
+if (isAgent($user)) {
     $solvedCodes = $missionModel->getSolvedCodes($user['id']);
 }
 $categories = [];
