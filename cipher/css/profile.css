@@ -48,7 +48,7 @@
 
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
   gap: 10px;
   background: #f8fafc;
   padding: 10px;
@@ -94,18 +94,8 @@ input {
 }
 
 /* Right Column Elements */
-.glyphs {
-  display: flex;
-  gap: 10px;
-}
-
-.glyph-item {
-  flex: 1;
-  background: #eff6ff;
-  text-align: center;
-  padding: 10px;
-  border: 1px solid #bfdbfe;
-}
+#deleteAccountForm input[type="checkbox"] { width: auto; }
+#deleteAccountForm .btn { color: #991b1b; border-color: #f5b5b5; }
 
 .mission-row {
   display: flex;
@@ -128,8 +118,7 @@ input {
 .profile-container small.muted { display: block; margin-top: 4px; }
 .account-status { color: #047857; }
 #statRank { color: #1d4ed8; }
-.box-header, .glyphs { flex-wrap: wrap; }
-.glyph-item { white-space: nowrap; }
+.box-header { flex-wrap: wrap; }
 @media (max-width: 850px) {
   .profile-container { grid-template-columns: minmax(0, 1fr); gap: 0; }
 }

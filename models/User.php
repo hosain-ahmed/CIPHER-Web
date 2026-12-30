@@ -57,13 +57,70 @@ function updateProfile(int $id, string $name, string $email): bool
     }
 }
 
+function changePassword(int $userId, string $currentPassword, string $newPassword): bool
+{
+    $query = db()->prepare("SELECT password_hash FROM users WHERE id = ? AND status = 'active'");
+    $query->execute([$userId]);
+    $currentHash = $query->fetchColumn();
+    if (!$currentHash || !password_verify($currentPassword, $currentHash)) {
+        return false;
+    }
+
+    // Only update if the password has not changed since verification.
+    $newHash = password_hash($newPassword, PASSWORD_DEFAULT);
+    $query = db()->prepare("UPDATE users SET password_hash = ?
+                            WHERE id = ? AND status = 'active' AND password_hash = ?");
+    $query->execute([$newHash, $userId, $currentHash]);
+    return $query->rowCount() === 1;
+}
+
+function deleteOwnAccount(int $userId, string $password): bool
+{
+    if ($password === '' || strlen($password) > 72 || str_contains($password, "\0")) {
+        return false;
+    }
+
+    $pdo = db();
+    $pdo->beginTransaction();
+    try {
+        // Lock the account before removing its dependent rows so a solve cannot race deletion.
+        $query = $pdo->prepare("SELECT password_hash FROM users
+                                WHERE id = ? AND role = 'user' AND status = 'active' FOR UPDATE");
+        $query->execute([$userId]);
+        $hash = $query->fetchColumn();
+        if (!$hash || !password_verify($password, $hash)) {
+            $pdo->rollBack();
+            return false;
+        }
+
+        $pdo->prepare('DELETE FROM activity_logs WHERE user_id = ?')->execute([$userId]);
+        $pdo->prepare('DELETE FROM mission_solves WHERE user_id = ?')->execute([$userId]);
+        $pdo->prepare('DELETE FROM users WHERE id = ?')->execute([$userId]);
+        $pdo->commit();
+        return true;
+    } catch (Throwable $error) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        throw $error;
+    }
+}
+
+function adminProfileStats(): array
+{
+    return db()->query("SELECT
+        (SELECT COUNT(*) FROM users WHERE role = 'user') AS agents,
+        (SELECT COUNT(*) FROM users WHERE role = 'user' AND status = 'locked') AS locked,
+        (SELECT COUNT(*) FROM missions WHERE archived_at IS NULL) AS missions")->fetch();
+}
+
 function profileStats(int $id, int $xp): array
 {
-    $query = db()->prepare('SELECT
-        (SELECT COUNT(*) + 1 FROM users WHERE xp > ?) AS agent_rank,
+    $query = db()->prepare("SELECT
+        (SELECT COUNT(*) + 1 FROM users WHERE role = 'user' AND xp > ?) AS agent_rank,
         (SELECT COUNT(*) FROM missions WHERE archived_at IS NULL) AS total,
         (SELECT COUNT(*) FROM mission_solves s JOIN missions m ON m.id = s.mission_id
-         WHERE s.user_id = ? AND m.archived_at IS NULL) AS solved');
+         WHERE s.user_id = ? AND m.archived_at IS NULL) AS solved");
     $query->execute([$xp, $id]);
     return $query->fetch();
 }
@@ -77,4 +134,3 @@ function recentSolves(int $id): array
     $query->execute([$id]);
     return $query->fetchAll();
 }
-

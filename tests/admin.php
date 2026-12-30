@@ -16,9 +16,11 @@ try {
         throw new RuntimeException('Unexpected demo agents or recent activity.');
     }
     db()->exec('UPDATE mission_solves SET solved_at = CURRENT_DATE - INTERVAL 1 DAY WHERE user_id = 2');
+    db()->exec('INSERT INTO mission_solves (user_id, mission_id, xp_earned, coins_earned) VALUES (1, 2, 150, 45)');
     db()->exec('UPDATE missions SET archived_at = NOW() WHERE id = 1');
     $totals = getDashboardTotals();
-    if ($totals['accounts'] !== 3 || $totals['missions'] !== 2 || $totals['solved_today'] !== 0) {
+    if ($totals['accounts'] !== 3 || $totals['agents'] !== 2 || $totals['locked'] !== 1
+        || $totals['missions'] !== 2 || $totals['solved_today'] !== 0) {
         throw new RuntimeException('Unexpected dashboard totals.');
     }
     if (updateAgentStatus(1, 'locked') || updateAgentStatus(999, 'locked')

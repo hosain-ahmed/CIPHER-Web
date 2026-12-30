@@ -88,11 +88,16 @@ class Mission
         $this->pdo->beginTransaction();
         try {
             // A second request for this account waits until the first one finishes.
-            $stmt = $this->pdo->prepare("SELECT id FROM users WHERE id = ? AND status = 'active' FOR UPDATE");
+            $stmt = $this->pdo->prepare("SELECT role FROM users WHERE id = ? AND status = 'active' FOR UPDATE");
             $stmt->execute([$userId]);
-            if (!$stmt->fetch()) {
+            $role = $stmt->fetchColumn();
+            if ($role === false) {
                 $this->pdo->rollBack();
                 return ['status' => 'unauthorized', 'message' => 'Sign in required.'];
+            }
+            if ($role !== 'user') {
+                $this->pdo->rollBack();
+                return ['status' => 'forbidden', 'message' => 'Only agents can submit mission answers.'];
             }
 
             $stmt = $this->pdo->prepare('SELECT id, title, answer, xp, coins FROM missions

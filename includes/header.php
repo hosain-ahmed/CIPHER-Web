@@ -16,17 +16,22 @@
     <div class="header-left">
       <a class="brand" href="index.php">CIPHER</a>
       <nav class="site-nav" aria-label="Main">
+        <?php if (!$user) { ?>
+          <a href="guest.php">Guest lab</a>
+        <?php } ?>
         <a href="<?= page('missions') ?>">Missions</a>
         <a href="blackmarket.html">Black Market</a>
         <a href="<?= page('leaderboard') ?>">Leaderboard</a>
-        <?php if (($user['role'] ?? '') === 'admin'): ?>
-          <a href="<?= page('dashboard') ?>">Dashboard</a>
-          <a href="<?= page('agents') ?>">Agents</a>
-        <?php endif; ?>
-        <?php if ($user): ?>
-          <a href="<?= page('logs') ?>">Logs</a>
-          <a href="<?= page('profile') ?>">Profile</a>
-        <?php endif; ?>
+        <?php if (isAgent($user)) { ?>
+          <a href="<?php echo page('profile'); ?>">My dashboard</a>
+          <a href="<?php echo page('logs'); ?>">My activity</a>
+        <?php } elseif ($user && $user['role'] === 'admin') { ?>
+          <a href="<?php echo page('dashboard'); ?>">Dashboard</a>
+          <a href="<?php echo page('agents'); ?>">Agents</a>
+          <a href="<?php echo page('profile'); ?>">Profile</a>
+        <?php } else { ?>
+          <a href="<?php echo page('register'); ?>">Register</a>
+        <?php } ?>
       </nav>
     </div>
     <?php if ($user): ?>
