@@ -16,6 +16,9 @@
     <div class="header-left">
       <a class="brand" href="index.php">CIPHER</a>
       <nav class="site-nav" aria-label="Main">
+        <?php if (!$user) { ?>
+          <a href="guest.php">Guest lab</a>
+        <?php } ?>
         <a href="<?= page('missions') ?>">Missions</a>
         <a href="blackmarket.html">Black Market</a>
         <a href="<?= page('leaderboard') ?>">Leaderboard</a>
