@@ -4,25 +4,30 @@
   <section class="columns section">
     <div class="info-card">
       <div class="mono muted small">TOTAL ACCOUNTS</div>
-      <h3 id="totalAgents"><?php echo (int) $totals['accounts']; ?></h3>
+      <h3 id="totalAccounts"><?php echo (int) $totals['accounts']; ?></h3>
+    </div>
+    <div class="info-card">
+      <div class="mono muted small">TOTAL AGENTS</div>
+      <h3 id="totalAgents"><?php echo (int) $totals['agents']; ?></h3>
+      <span class="muted">Locked: <?php echo (int) $totals['locked']; ?></span>
     </div>
     <div class="info-card">
       <div class="mono muted small">ACTIVE MISSIONS</div>
       <h3 id="totalMissions"><?php echo (int) $totals['missions']; ?></h3>
     </div>
     <div class="info-card">
-      <div class="mono muted small">MISSIONS SOLVED TODAY</div>
+      <div class="mono muted small">AGENT SOLVES TODAY</div>
       <h3 id="solvedToday"><?php echo (int) $totals['solved_today']; ?></h3>
     </div>
   </section>
 
-  <h2 class="section">Recent Activity</h2>
+  <h2 class="section" id="activity">Recent platform activity</h2>
   <div class="table-wrap">
     <table class="data-table">
       <thead>
         <tr>
           <th scope="col">Time</th>
-          <th scope="col">Agent</th>
+          <th scope="col">Account</th>
           <th scope="col">Activity</th>
         </tr>
       </thead>
