@@ -6,7 +6,7 @@
       <h1>Missions</h1>
       <p>Choose a challenge to see its details and rewards.</p>
     </div>
-    <?php if ($user) { ?>
+    <?php if (isAgent($user)) { ?>
       <div class="agent-stats mono small" id="agentStats">
         <span>AGENT: <b><?php echo h($user['codename']); ?></b></span>
         <span>XP: <?php echo (int) $user['xp']; ?></span>
@@ -28,7 +28,7 @@
         <option value="">All Difficulties</option>
         <option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option>
       </select>
-      <?php if ($user) { ?>
+      <?php if (isAgent($user)) { ?>
         <select class="form-control" id="fStatus" aria-label="Filter by status">
           <option value="">All Status</option>
           <option value="solved">Solved</option><option value="unsolved">Unsolved</option>
@@ -50,7 +50,7 @@
           <th scope="col">Difficulty</th>
           <th scope="col" class="num">XP</th>
           <th scope="col" class="num">Coins</th>
-          <th scope="col">Status</th>
+          <th scope="col"><?php if (isAgent($user)) { echo 'Status'; } else { echo 'Action'; } ?></th>
         </tr>
       </thead>
       <tbody id="missionRows">
@@ -60,9 +60,12 @@
         <?php foreach ($missions as $mission) { ?>
           <?php
           $url = 'mission.php?id=' . rawurlencode($mission['code']);
-          $status = 'unsolved';
-          if (in_array($mission['code'], $solvedCodes, true)) {
-              $status = 'solved';
+          $status = '';
+          if (isAgent($user)) {
+              $status = 'unsolved';
+              if (in_array($mission['code'], $solvedCodes, true)) {
+                  $status = 'solved';
+              }
           }
           ?>
           <tr data-status="<?php echo $status; ?>" data-difficulty="<?php echo h($mission['difficulty']); ?>">
@@ -78,8 +81,12 @@
             <td>
               <?php if ($status === 'solved') { ?>
                 <span class="status-solved">✓ SOLVED</span>
-              <?php } else { ?>
+              <?php } elseif ($status === 'unsolved') { ?>
                 <a class="btn btn-solve" href="<?php echo h($url); ?>">Solve &rarr;</a>
+              <?php } elseif ($user && $user['role'] === 'admin') { ?>
+                <a class="btn" href="<?php echo h($url); ?>">Manage &rarr;</a>
+              <?php } else { ?>
+                <a class="btn" href="<?php echo h($url); ?>">View &rarr;</a>
               <?php } ?>
             </td>
           </tr>

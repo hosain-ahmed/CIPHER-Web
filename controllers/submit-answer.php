@@ -9,6 +9,10 @@ try {
         http_response_code(401);
         exit(json_encode(['status' => 'error', 'message' => 'Please sign in again.']));
     }
+    if (!isAgent($user)) {
+        http_response_code(403);
+        exit(json_encode(['status' => 'forbidden', 'message' => 'Only agents can submit mission answers.']));
+    }
 
     $code = trim((string) filter_input(INPUT_POST, 'code'));
     $answer = trim((string) filter_input(INPUT_POST, 'answer'));
@@ -23,6 +27,8 @@ try {
         http_response_code(404);
     } elseif ($result['status'] === 'unauthorized') {
         http_response_code(401);
+    } elseif ($result['status'] === 'forbidden') {
+        http_response_code(403);
     }
     echo json_encode($result);
 } catch (Throwable $error) {

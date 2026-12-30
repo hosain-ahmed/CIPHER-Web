@@ -13,7 +13,7 @@ if (!$mission) {
     http_response_code(404);
 } else {
     $title = $mission['code'];
-    if ($user) {
+    if (isAgent($user)) {
         $solved = in_array($mission['code'], $missionModel->getSolvedCodes($user['id']), true);
     }
 }

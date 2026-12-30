@@ -10,12 +10,15 @@ function check(bool $ok, string $message): void
 }
 
 check(currentUser() === null, 'Expected guest session');
+check(!isAgent(currentUser()), 'Guest has agent permissions');
 $token = csrfToken();
 signIn(1);
 check(requireAdmin()['codename'] === 'admin', 'Expected demo admin');
+check(!isAgent(currentUser()), 'Admin has agent permissions');
 check(csrfToken() !== $token, 'Sign-in must replace the guest token');
 signIn(2);
 check(requireUser()['role'] === 'user', 'Expected demo agent');
+check(isAgent(currentUser()), 'Agent permissions missing');
 signIn(3);
 check(currentUser() === null && !isset($_SESSION['user_id']), 'Locked session was not cleared');
 $missionModel = new Mission(db());

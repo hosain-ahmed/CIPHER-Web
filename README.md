@@ -26,7 +26,7 @@ Follow `cipher/index.php` → `controllers/home.php` → `models/Mission.php` �
 - Load `includes/bootstrap.php` before output. Set `$user = currentUser()` for public pages, `requireUser()` for members or `requireAdmin()` for admins. Roles and locked status are read from the database. Set `$title` and optional `$stylesheet` before including the shared header. Escape HTML with `h()`.
 - Use `db()->prepare()` for input. On changes, call `requirePost()` with a hidden `csrf` field from `csrfToken()` or send it as `X-CSRF-Token`. For AJAX, handle HTTP error statuses before reading JSON.
 - `mission.php?id=C-101` uses `missions.code`; `mission_solves.mission_id` references numeric `missions.id`. Archive by setting `archived_at`. In one transaction insert the unique solve, increment XP/coins and add a `Mission Solved` log. Roll back on any error. Never send answers or password hashes to the browser.
-- Keep market features, password changes/recovery, role promotion and manual account creation as previews. Coordinate changes to shared files. Each teammate merges the updated `dev` into their feature branch before starting.
+- Keep market features, password changes/recovery,  Coordinate changes to shared files. Each teammate merges the updated `dev` into their feature branch before starting.
 
 ## Where to work
 
